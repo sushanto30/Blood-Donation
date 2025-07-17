@@ -9,6 +9,9 @@ import Register from "../Pages/Register";
 import Login from "../Pages/Login";
 import RootLayout from "../LayOuts/RootLayout";
 import AuthLayout from "../LayOuts/AuthLayout";
+import DashboardLayout from "../LayOuts/DashboardLayout";
+import Profile from "../Dashboard/Profile";
+import MyDonationRequests from "../Dashboard/MyDonationRequests";
 
 
 const router = createBrowserRouter([
@@ -34,6 +37,20 @@ const router = createBrowserRouter([
       {
         path:'login',
         Component:Login
+      }
+    ]
+  },
+  {
+    path: '/dashboard',
+    element:<DashboardLayout></DashboardLayout>,
+    children:[
+      {
+        path:'my-profile',
+        element:<Profile></Profile>
+      },
+      {
+        path:'my-donation-requests',
+        element:<MyDonationRequests></MyDonationRequests>
       }
     ]
   }

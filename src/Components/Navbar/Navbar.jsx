@@ -1,16 +1,17 @@
 import { Link, useLocation } from 'react-router';
-import { FaHome, FaSearch, FaBlog, FaHandHoldingHeart, FaSignInAlt, FaSignOutAlt } from 'react-icons/fa';
+import { FaHome, FaSearch, FaBlog, FaHandHoldingHeart, FaSignInAlt, FaSignOutAlt, FaTachometerAlt } from 'react-icons/fa';
 import { ToastContainer } from 'react-toastify';
 import { useContext, } from 'react';
 import { AuthContext } from '../../Context/AuthContex';
+import LogoLink from '../LogoLink/LogoLink';
 
 const Navbar = () => {
     const location = useLocation();
 
     const isActive = (path) => location.pathname === path;
 
-    const { user,handleLogout } = useContext(AuthContext)
-     
+    const { user, handleLogout } = useContext(AuthContext)
+
 
 
     return (
@@ -34,9 +35,7 @@ const Navbar = () => {
                 </ul>
             </div>
             <div className="navbar-start">
-                <Link to="/" className="text-2xl font-extrabold text-rose-600">
-                    BloodCare
-                </Link>
+                <LogoLink></LogoLink>
             </div>
 
             {/* Desktop Menu */}
@@ -72,6 +71,14 @@ const Navbar = () => {
                             className={isActive("/donate") ? "text-rose-500 font-semibold" : "text-gray-700"}
                         >
                             <FaHandHoldingHeart className="mr-1" /> Donate
+                        </Link>
+                    </li>
+                    <li>
+                        <Link
+                            to="/dashboard"
+                            className={isActive("/dashboard") ? "text-rose-500 font-semibold" : "text-gray-700"}
+                        >
+                            <FaTachometerAlt className="mr-1" /> Dashboard
                         </Link>
                     </li>
                 </ul>
