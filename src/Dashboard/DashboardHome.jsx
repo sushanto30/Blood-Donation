@@ -5,6 +5,7 @@ import { useQuery } from '@tanstack/react-query';
 import SharedTable from '../Components/SharedTable/SharedTable';
 import { useNavigate } from 'react-router';
 import { FaListAlt } from 'react-icons/fa';
+import WelcomeSection from '../Components/WelcomeSection/WelcomeSection';
 
 const DashboardHome = () => {
 
@@ -31,7 +32,10 @@ const DashboardHome = () => {
 
 
     return (
-        <div>
+        <div className='mt-5'>
+            <WelcomeSection></WelcomeSection>
+
+
             <SharedTable donations={donations}></SharedTable>
             <button
                 onClick={() => navegate('/dashboard/my-donation-requests')}
