@@ -1,7 +1,7 @@
 import React from 'react';
 import LogoLink from '../Components/LogoLink/LogoLink';
 import { Link, Outlet, useLocation } from 'react-router';
-import { FaTint, FaUser } from 'react-icons/fa';
+import { FaHome, FaPlusCircle, FaTint, FaUser } from 'react-icons/fa';
 
 const DashboardLayout = () => {
 
@@ -17,9 +17,9 @@ const DashboardLayout = () => {
         <section className='container mx-auto'>
             <div className="drawer lg:drawer-open">
                 <input id="my-drawer-2" type="checkbox" className="drawer-toggle" />
-                
+
                 <div className="drawer-content flex flex-col">
-                    
+
                     {/* Navbar */}
                     <div className="  bg-base-300 w-full">
                         <div className="flex flex-row justify-center items-center lg:hidden">
@@ -42,9 +42,9 @@ const DashboardLayout = () => {
                         </div>
 
                     </div>
-                             <Outlet></Outlet>
+                    <Outlet></Outlet>
                 </div>
-               
+
                 <div className="drawer-side">
                     <div className=' p-5   '>
                         <LogoLink></LogoLink>
@@ -52,6 +52,17 @@ const DashboardLayout = () => {
                     <label htmlFor="my-drawer-2" aria-label="close sidebar" className="drawer-overlay"></label>
                     <ul className="menu bg-base-200 text-base-content min-h-full w-80 p-4">
                         {/* Sidebar content here */}
+
+                        <li>
+                            <Link
+                                to="/dashboard"
+                                className={isActive("/dashboard") ? "text-rose-500 font-semibold flex items-center" : "text-gray-700 flex items-center"}
+                            >
+                                <FaHome className="mr-1" /> Dashboard Home
+                            </Link>
+                        </li>
+
+
                         <li>
                             <Link
                                 to="/dashboard/my-profile"
@@ -68,6 +79,15 @@ const DashboardLayout = () => {
                                 <FaTint className="mr-1" /> My Donation Requests
                             </Link>
                         </li>
+                        <li>
+                            <Link
+                                to="/dashboard/create-donation-request"
+                                className={isActive("/dashboard/create-donation-request") ? "text-rose-500 font-semibold" : "text-gray-700"}
+                            >
+                                <FaPlusCircle className="mr-1" /> Create Donation Request
+                            </Link>
+                        </li>
+
                     </ul>
                 </div>
             </div>

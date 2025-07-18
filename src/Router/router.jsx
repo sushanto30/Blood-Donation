@@ -1,10 +1,10 @@
 import {
   createBrowserRouter,
-   
+
 } from "react-router";
- 
+
 import Home from "../Components/Home";
- 
+
 import Register from "../Pages/Register";
 import Login from "../Pages/Login";
 import RootLayout from "../LayOuts/RootLayout";
@@ -12,46 +12,58 @@ import AuthLayout from "../LayOuts/AuthLayout";
 import DashboardLayout from "../LayOuts/DashboardLayout";
 import Profile from "../Dashboard/Profile";
 import MyDonationRequests from "../Dashboard/MyDonationRequests";
+import CreateDonationRequest from "../Dashboard/CreateDonationRequest";
+import DashboardHome from "../Dashboard/DashboardHome";
 
 
 const router = createBrowserRouter([
   {
     path: "/",
-    Component:RootLayout,
-    children:[
+    Component: RootLayout,
+    children: [
       {
         index: true,
         Component: Home,
       },
-     
+
     ]
   },
   {
     path: '/',
     Component: AuthLayout,
     children: [
-       {
-       path: 'register',
+      {
+        path: 'register',
         Component: Register
       },
       {
-        path:'login',
-        Component:Login
+        path: 'login',
+        Component: Login
       }
     ]
   },
   {
     path: '/dashboard',
-    element:<DashboardLayout></DashboardLayout>,
-    children:[
+    element: <DashboardLayout></DashboardLayout>,
+    children: [
       {
-        path:'my-profile',
-        element:<Profile></Profile>
+        path:'/dashboard',
+        Component: DashboardHome
+      },
+
+      {
+        path: 'my-profile',
+        element: <Profile></Profile>
       },
       {
-        path:'my-donation-requests',
-        element:<MyDonationRequests></MyDonationRequests>
+        path: 'my-donation-requests',
+        element: <MyDonationRequests></MyDonationRequests>
+      },
+      {
+        path: '/dashboard/create-donation-request',
+        element:  <CreateDonationRequest /> 
       }
+
     ]
   }
 ]);
