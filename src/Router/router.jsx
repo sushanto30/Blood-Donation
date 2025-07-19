@@ -14,6 +14,10 @@ import Profile from "../Dashboard/Profile";
 import MyDonationRequests from "../Dashboard/MyDonationRequests";
 import CreateDonationRequest from "../Dashboard/CreateDonationRequest";
 import DashboardHome from "../Dashboard/DashboardHome";
+import PrivetRoute from "./PrivetRoute/PrivetRoute";
+import MakeAdmin from "../Dashboard/Admin/MakeAdmin";
+import AllUser from "../Dashboard/Admin/AllUser";
+import AllBloodDonationRequest from "../Dashboard/Admin/AllBloodDonationRequest";
 
 
 const router = createBrowserRouter([
@@ -44,7 +48,7 @@ const router = createBrowserRouter([
   },
   {
     path: '/dashboard',
-    element: <DashboardLayout></DashboardLayout>,
+    element: <PrivetRoute><DashboardLayout></DashboardLayout></PrivetRoute>,
     children: [
       {
         path:'/dashboard',
@@ -60,8 +64,20 @@ const router = createBrowserRouter([
         element: <MyDonationRequests></MyDonationRequests>
       },
       {
-        path: '/dashboard/create-donation-request',
+        path: 'create-donation-request',
         element:  <CreateDonationRequest /> 
+      },
+      {
+        path:'make-admin',
+        element:<MakeAdmin></MakeAdmin>
+      },
+      {
+        path:'all-users',
+        element: <AllUser></AllUser>
+      },
+      {
+        path:'all-donation-requests',
+        element:<AllBloodDonationRequest></AllBloodDonationRequest>
       }
 
     ]

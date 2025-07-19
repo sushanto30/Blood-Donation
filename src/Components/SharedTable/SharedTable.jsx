@@ -30,10 +30,10 @@ const SharedTable = ({ donations }) => {
                                     <td>{req.donationDate}</td>
                                     <td>{req.donationTime}</td>
                                     <td className="font-semibold">{req.bloodGroup}</td>
-                                    <td className="capitalize text-sm">{req.status}</td>
+                                    <td className="capitalize text-sm">{req.donation_status}</td>
                                     <td>
                                         {
-                                            req.status === "inprogress" && req.donorName ?
+                                            req.donation_status === "inprogress" && req.donorName ?
                                                 <div>
                                                     <p className="font-medium">{req.donorName}</p>
                                                     <p className="text-xs text-gray-500">{req.donorEmail}</p>
@@ -43,7 +43,7 @@ const SharedTable = ({ donations }) => {
                                     </td>
                                     <td className="space-x-1 flex items-center justify-center">
                                         {/* Done & Cancel buttons */}
-                                        {req.status === 'inprogress' && (
+                                        {req.donation_status === 'inprogress' && (
                                             <>
                                                 <button className="btn btn-xs bg-green-500 hover:bg-green-600 text-white">
                                                     <FaCheckCircle />
@@ -60,7 +60,7 @@ const SharedTable = ({ donations }) => {
                                         </button>
 
                                         {/* Delete */}
-                                        <button className="btn btn-xs bg-gray-600 hover:bg-gray-700 text-white" disabled={req.status !== 'pending'}>
+                                        <button className="btn btn-xs bg-gray-600 hover:bg-gray-700 text-white" disabled={req.donation_status !== 'pending'}>
                                             <FaTrash />
                                         </button>
 

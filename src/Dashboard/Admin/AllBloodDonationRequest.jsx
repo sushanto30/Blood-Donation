@@ -1,0 +1,153 @@
+import { useMutation, useQuery } from '@tanstack/react-query';
+import React, { useContext } from 'react';
+import useAxiosSecure from '../../Hook/useAxiosSecure';
+import { FaCheckCircle, FaEdit, FaEye, FaTrash } from 'react-icons/fa';
+// import PendingFun from '../../Components/PendingFun';
+import { AuthContext } from '../../Context/AuthContex';
+import { toast } from 'react-toastify';
+
+const AllBloodDonationRequest = () => {
+
+    const AxiosSecure = useAxiosSecure()
+    const { user } = useContext(AuthContext);
+
+    const { data: AllRequest = [], refetch } = useQuery({
+        queryKey: ['All-blood-request'],
+        queryFn: async () => {
+            const res = await AxiosSecure.get('/myDonationRequest')
+            return res.data
+        }
+    })
+
+    console.log(AllRequest)
+
+
+
+
+
+    const mutation = useMutation({
+        mutationFn: async (requestId) => {
+            if (!user || !requestId) throw new Error("Missing user or ID");
+
+            const res = await AxiosSecure.patch(`/donation-requests/${requestId}`, {
+                donorName: user.displayName,
+                donorEmail: user.email,
+                donation_status: "inprogress",
+            });
+
+            return res.data;
+        },
+
+        onSuccess: (data) => {
+            if (data.modifiedCount > 0) {
+                toast.success("Donation confirmed successfully.");
+                // if (onSuccess) onSuccess();
+                refetch()
+            } else {
+                toast.error("No update performed.");
+            }
+        },
+
+        onError: (err) => {
+            console.error(err);
+            toast.error("Failed to update donation status.");
+        },
+    });
+
+
+
+
+
+
+
+    return (
+        <div className="overflow-x-auto mt-10 max-w-7xl mx-auto">
+            <table className="table w-full text-sm border border-gray-200 shadow-sm">
+                <thead>
+                    <tr className="bg-gray-100 text-gray-700">
+                        <th>#</th>
+                        <th>Recipient Name</th>
+                        <th>Location</th>
+                        <th>Donation Date</th>
+                        <th>Time</th>
+                        <th>Blood Group</th>
+                        <th>Status</th>
+                        <th>Donor Info</th>
+                        <th className="text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {
+                        AllRequest?.length > 0 ? (
+                            AllRequest.map((req, index) => (
+                                <tr key={req._id} className="hover:bg-rose-50 transition">
+                                    <td>{index + 1}</td>
+                                    <td>{req.recipientName}</td>
+                                    <td>{req.recipientDistrict}, {req.recipientUpazila}</td>
+                                    <td>{req.donationDate}</td>
+                                    <td>{req.donationTime}</td>
+                                    <td className="font-semibold">{req.bloodGroup}</td>
+                                    <td className="capitalize text-sm">{req.status}</td>
+                                    <td>
+                                        {
+                                            req.status === "inprogress" && req.donorName ?
+                                                <div>
+                                                    <p className="font-medium">{req.donorName}</p>
+                                                    <p className="text-xs text-gray-500">{req.donorEmail}</p>
+                                                </div>
+                                                : <span className="text-gray-400 text-sm">N/A</span>
+                                        }
+                                    </td>
+                                    <td className="space-x-1 flex items-center justify-center">
+                                        {/* Done & Cancel buttons */}
+                                        {req.status === 'inprogress' && (
+                                            <>
+                                                <button className="btn btn-xs bg-green-500 hover:bg-green-600 text-white">
+                                                    <FaCheckCircle />
+                                                </button>
+                                                <button className="btn btn-xs bg-red-500 hover:bg-red-600 text-white">
+                                                    <FaTimesCircle />
+                                                </button>
+                                            </>
+                                        )}
+
+                                        {/* Edit */}
+                                        <button className="btn btn-xs bg-blue-500 hover:bg-blue-600 text-white">
+                                            <FaEdit />
+                                        </button>
+
+                                        {/* Delete */}
+                                        <button className="btn btn-xs bg-gray-600 hover:bg-gray-700 text-white" disabled={req.status !== 'pending'}>
+                                            <FaTrash />
+                                        </button>
+
+                                        {/* View */}
+                                        <button className="btn btn-xs bg-yellow-500 hover:bg-yellow-600 text-white">
+                                            <FaEye />
+                                        </button>
+                                        {req.donation_status === 'pending' && (
+                                            <button
+                                                onClick={() => mutation.mutate(req._id)}
+                                                className='btn btn-xs bg-yellow-500 hover:bg-yellow-600 text-white'>
+                                                pending
+                                            </button>
+                                        )}
+
+                                    </td>
+                                </tr>
+                            ))
+                        ) : (
+                            <tr>
+                                <td colSpan="9" className="text-center py-10 text-gray-500">
+                                    No donation requests found.
+                                </td>
+                            </tr>
+                        )
+                    }
+                </tbody>
+            </table>
+        </div>
+    );
+};
+
+export default AllBloodDonationRequest;

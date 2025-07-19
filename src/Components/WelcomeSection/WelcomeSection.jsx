@@ -1,7 +1,7 @@
 import { useContext } from "react";
 // import { AuthContext } from "../../providers/AuthProvider";
 import { FaHandHoldingHeart } from "react-icons/fa";
-import { motion } from "framer-motion";
+import {motion}  from "framer-motion";
 import { AuthContext } from "../../Context/AuthContex";
 
 const WelcomeSection = ({ role }) => {

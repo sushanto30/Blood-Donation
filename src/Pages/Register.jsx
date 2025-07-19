@@ -45,7 +45,7 @@ const RegisterForm = () => {
             bloodGroup: data.bloodGroup,
             district: data.district,
             upazila: data.upazila,
-            userRole: 'donor',
+            role: 'donor',
             status: 'active',
             created_at: new Date().toISOString()
         }

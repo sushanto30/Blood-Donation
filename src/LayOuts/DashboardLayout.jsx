@@ -1,7 +1,7 @@
 import React from 'react';
 import LogoLink from '../Components/LogoLink/LogoLink';
 import { Link, Outlet, useLocation } from 'react-router';
-import { FaHome, FaPlusCircle, FaTint, FaUser } from 'react-icons/fa';
+import { FaHome, FaPlusCircle, FaTint, FaUser, FaUsers, FaUserShield } from 'react-icons/fa';
 
 const DashboardLayout = () => {
 
@@ -87,6 +87,35 @@ const DashboardLayout = () => {
                                 <FaPlusCircle className="mr-1" /> Create Donation Request
                             </Link>
                         </li>
+
+                        <li>
+                            <Link
+                                to="/dashboard/make-admin"
+                                className={isActive("/dashboard/make-admin") ? "text-rose-500 font-semibold flex items-center" : "text-gray-700 flex items-center"}
+                            >
+                                <FaUserShield className="mr-1" /> Make Admin
+                            </Link>
+                        </li>
+
+                        <li>
+                            <Link
+                                to="/dashboard/all-users"
+                                className={isActive("/dashboard/all-users") ? "text-rose-500 font-semibold flex items-center" : "text-gray-700 flex items-center"}
+                            >
+                                <FaUsers className="mr-1" /> All Users
+                            </Link>
+                        </li>
+                        <li>
+                            <Link
+                                to="/dashboard/all-donation-requests"
+                                className={isActive("/dashboard/all-donation-requests") ? "text-rose-500 font-semibold flex items-center" : "text-gray-700 flex items-center"}
+                            >
+                                <FaTint className="mr-1" /> All Donation Requests
+                            </Link>
+                        </li>
+
+
+
 
                     </ul>
                 </div>

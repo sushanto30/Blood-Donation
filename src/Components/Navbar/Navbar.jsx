@@ -73,14 +73,16 @@ const Navbar = () => {
                             <FaHandHoldingHeart className="mr-1" /> Donate
                         </Link>
                     </li>
-                    <li>
-                        <Link
-                            to="/dashboard"
-                            className={isActive("/dashboard") ? "text-rose-500 font-semibold" : "text-gray-700"}
-                        >
-                            <FaTachometerAlt className="mr-1" /> Dashboard
-                        </Link>
-                    </li>
+                    {
+                        user && <li>
+                            <Link
+                                to="/dashboard"
+                                className={isActive("/dashboard") ? "text-rose-500 font-semibold" : "text-gray-700"}
+                            >
+                                <FaTachometerAlt className="mr-1" /> Dashboard
+                            </Link>
+                        </li>
+                    }
                 </ul>
             </div>
 
