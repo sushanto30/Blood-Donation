@@ -18,6 +18,8 @@ import PrivetRoute from "./PrivetRoute/PrivetRoute";
 import MakeAdmin from "../Dashboard/Admin/MakeAdmin";
 import AllUser from "../Dashboard/Admin/AllUser";
 import AllBloodDonationRequest from "../Dashboard/Admin/AllBloodDonationRequest";
+import CreateAddBlog from "../Dashboard/Admin/CreateAddBlog";
+import AllBlogs from "../Dashboard/Admin/AllBlogs";
 
 
 const router = createBrowserRouter([
@@ -78,6 +80,15 @@ const router = createBrowserRouter([
       {
         path:'all-donation-requests',
         element:<AllBloodDonationRequest></AllBloodDonationRequest>
+      },
+      {
+        path:'add-Blog',
+        Component: CreateAddBlog
+      },
+      {
+        path:'all-blogs',
+        element:<AllBlogs></AllBlogs>
+
       }
 
     ]

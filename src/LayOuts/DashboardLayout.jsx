@@ -113,6 +113,32 @@ const DashboardLayout = () => {
                                 <FaTint className="mr-1" /> All Donation Requests
                             </Link>
                         </li>
+                        <li>
+                            <Link
+                                to="/dashboard/add-Blog"
+                                className={
+                                    isActive("/dashboard/add-Blog")
+                                        ? "text-rose-500 font-semibold flex items-center"
+                                        : "text-gray-700 flex items-center"
+                                }
+                            >
+                                <FaTint className="mr-1" /> Add Blog
+                            </Link>
+                        </li>
+
+                        <li>
+                            <Link
+                                to="/dashboard/all-blogs"
+                                className={
+                                    isActive("/dashboard/all-blogs")
+                                        ? "text-rose-500 font-semibold flex items-center"
+                                        : "text-gray-700 flex items-center"
+                                }
+                            >
+                                <FaTint className="mr-1" /> All Blogs
+                            </Link>
+                        </li>
+
 
 
 

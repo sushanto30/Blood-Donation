@@ -5,11 +5,13 @@ import { FaCheckCircle, FaEdit, FaEye, FaTrash } from 'react-icons/fa';
 // import PendingFun from '../../Components/PendingFun';
 import { AuthContext } from '../../Context/AuthContex';
 import { toast } from 'react-toastify';
+import useDeleteItem from '../../Hook/useDeleteItem';
 
 const AllBloodDonationRequest = () => {
 
     const AxiosSecure = useAxiosSecure()
     const { user } = useContext(AuthContext);
+    
 
     const { data: AllRequest = [], refetch } = useQuery({
         queryKey: ['All-blood-request'],
@@ -21,7 +23,7 @@ const AllBloodDonationRequest = () => {
 
     console.log(AllRequest)
 
-
+const deleteItem = useDeleteItem(refetch)
 
 
 
@@ -54,8 +56,12 @@ const AllBloodDonationRequest = () => {
         },
     });
 
+    
 
-
+    const handleDelete = (id) => {
+        console.log(id)
+       deleteItem.mutate(id);
+    };
 
 
 
@@ -117,7 +123,9 @@ const AllBloodDonationRequest = () => {
                                         </button>
 
                                         {/* Delete */}
-                                        <button className="btn btn-xs bg-gray-600 hover:bg-gray-700 text-white" disabled={req.status !== 'pending'}>
+                                        <button
+                                            onClick={() =>  handleDelete(req._id)}
+                                            className="btn btn-xs bg-gray-600 hover:bg-gray-700 text-white">
                                             <FaTrash />
                                         </button>
 
