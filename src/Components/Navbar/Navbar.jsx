@@ -73,16 +73,8 @@ const Navbar = () => {
                             <FaHandHoldingHeart className="mr-1" /> Donate
                         </Link>
                     </li>
-                    {
-                        user && <li>
-                            <Link
-                                to="/dashboard"
-                                className={isActive("/dashboard") ? "text-rose-500 font-semibold" : "text-gray-700"}
-                            >
-                                <FaTachometerAlt className="mr-1" /> Dashboard
-                            </Link>
-                        </li>
-                    }
+
+
                 </ul>
             </div>
 
@@ -106,6 +98,15 @@ const Navbar = () => {
                                     <button onClick={handleLogout} className="text-rose-500 hover:text-rose-600 flex items-center">
                                         <FaSignOutAlt className="mr-2" /> Logout
                                     </button>
+
+                                </li>
+                                <li>
+                                    <Link
+                                        to="/dashboard"
+                                    // className={isActive("/dashboard") ? "text-rose-500 font-semibold" : "text-gray-700"}
+                                    >
+                                        <FaTachometerAlt className="mr-1" /> Dashboard
+                                    </Link>
                                 </li>
                             </ul>
                         </div>
@@ -113,6 +114,7 @@ const Navbar = () => {
                         <Link to="/login" className="btn btn-sm bg-rose-500 text-white hover:bg-rose-600">
                             <FaSignInAlt className="mr-1" /> Login
                         </Link>
+
                     )
                 }
 

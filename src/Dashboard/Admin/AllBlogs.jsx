@@ -1,119 +1,85 @@
 import { useMutation, useQuery } from '@tanstack/react-query';
-import React, { useEffect, useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import useAxiosSecure from '../../Hook/useAxiosSecure';
 import Swal from 'sweetalert2';
+import useUserRole from '../../Components/UserRole/useUserRole';
 
 const AllBlogs = () => {
 
-    const AxiosSecure = useAxiosSecure()
+    const AxiosSecure = useAxiosSecure();
     const [filter, setFilter] = useState("all");
-    const [blogs, setBlogs] = useState([])
+    const { role, isRoleLoading } = useUserRole()
+    console.log(role)
 
-    const { data: AllBlogs = [], refetch } = useQuery({
+    const { data: AllBlogs = [], isLoading, refetch } = useQuery({
         queryKey: ['blog'],
         queryFn: async () => {
-            const res = await AxiosSecure.get('/all-blogs')
-            return res.data
+            const res = await AxiosSecure.get('/all-blogs');
+            return res.data;
         }
+    });
 
-    })
 
-    useEffect(() => {
+    const filteredBlogs = useMemo(() => {
         if (filter === 'all') {
-            setBlogs(AllBlogs);
+            return AllBlogs;
         } else {
-            const filtered = AllBlogs.filter(blog => blog.blog_status === filter);
-            setBlogs(filtered);
+            return AllBlogs.filter(blog => blog.blog_status === filter);
         }
     }, [AllBlogs, filter]);
 
-
-
     const publishMutation = useMutation({
         mutationFn: async ({ id, action }) => {
-
-            console.log(id)
-            console.log(action)
-
-            const res = await AxiosSecure.put(`/publish-blog/${id}`, { action }); // ✅ API: PUT /publish-blog/:id
+            const res = await AxiosSecure.put(`/publish-blog/${id}`, { action });
             return res.data;
         },
         onSuccess: () => {
             Swal.fire({
-                title: "Blog published successfully!",
+                title: "Blog status updated!",
                 icon: "success",
-                draggable: true
             });
             refetch();
         },
         onError: () => {
             Swal.fire({
                 icon: "error",
-                title: "Failed to publish the blog!",
-
+                title: "Failed to update blog status!",
             });
         },
     });
 
     const handlePublish = (id, action) => {
-
         publishMutation.mutate({ id, action });
     };
 
-
-    const handleChange = (e) => {
-        const item = e.target.value
-        setFilter(item);
-
-
-
-    };
-
     const handleDelete = async (id) => {
-
-        Swal.fire({
+        const confirm = await Swal.fire({
             title: "Are you sure?",
             text: "You won't be able to revert this!",
             icon: "warning",
             showCancelButton: true,
-            confirmButtonColor: "#3085d6",
-            cancelButtonColor: "#d33",
-            confirmButtonText: "Yes, delete it!"
-        }).then(async (result) => {
-            if (result.isConfirmed) {
-
-                const res = await AxiosSecure.delete(`/blog-delete/${id}`)
-
-                console.log(res)
-                if (res.data.deletedCount > 0) {
-                    Swal.fire({
-                        title: "Deleted!",
-                        text: "Your file has been deleted.",
-                        icon: "success"
-                    });
-                     refetch()
-                }
-
-
-
-            }
+            confirmButtonText: "Yes, delete it!",
         });
 
+        if (confirm.isConfirmed) {
+            const res = await AxiosSecure.delete(`/blog-delete/${id}`);
+            if (res.data.deletedCount > 0) {
+                Swal.fire("Deleted!", "Blog has been deleted.", "success");
+                refetch();
+            }
+        }
+    };
 
-       
+    const handleChange = (e) => {
+        setFilter(e.target.value);
+    };
 
+    if (isLoading) {
+        return <p className='text-center py-10'>Loading...</p>;
     }
-
-
-    if (!blogs) {
-        return 'load..........'
-    }
-
-
 
     return (
         <section className='mt-10'>
-
             <div className="flex justify-end mb-4">
                 <label className="mr-2 font-medium text-gray-600">Filter by:</label>
                 <select
@@ -140,50 +106,51 @@ const AllBlogs = () => {
                             </tr>
                         </thead>
                         <tbody>
-                            {blogs.map((blog, index) => (
+                            {filteredBlogs.map((blog, index) => (
                                 <tr key={blog._id} className="border-t">
                                     <td className="py-2 px-4">{index + 1}</td>
                                     <td className="py-2 px-4">{blog.title}</td>
                                     <td className="py-2 px-4">
-                                        <span
-                                            className={`px-2 py-1 rounded text-white text-sm ${blog.blog_status === "draft"
-                                                ? "bg-yellow-500"
-                                                : "bg-green-600"
-                                                }`}
-                                        >
+                                        <span className={`px-2 py-1 rounded text-white text-sm ${blog.blog_status === "draft" ? "bg-yellow-500" : "bg-green-600"}`}>
                                             {blog.blog_status}
                                         </span>
                                     </td>
-                                    <td className="py-2 px-4">
-                                        {blog.blog_status === "draft" ? (
-                                            <button
-                                                onClick={() => handlePublish(blog._id, 'publish')}
-                                                className="px-4 py-1 bg-blue-600 text-white rounded hover:bg-blue-700"
-                                            >
-                                                Publish
-                                            </button>
-                                        ) : (
-                                            <button
-                                                onClick={() => handlePublish(blog._id, 'draft')}
-                                                className="px-4 py-1 bg-green-600 text-white rounded hover:bg-green-700"
-                                            >
-                                                Unpublished
-                                            </button>
-                                        )}
+                                    {
+                                        !isRoleLoading && role === 'volunteer' ? '' : <td className="py-2 px-4">
+                                            {blog.blog_status === "draft" ? (
+                                                <button
+                                                    onClick={() => handlePublish(blog._id, 'publish')}
+                                                    className="px-4 py-1 bg-blue-600 text-white rounded hover:bg-blue-700"
+                                                >
+                                                    Publish
+                                                </button>
+                                            ) : (
+                                                <button
+                                                    onClick={() => handlePublish(blog._id, 'draft')}
+                                                    className="px-4 py-1 bg-green-600 text-white rounded hover:bg-green-700"
+                                                >
+                                                    Unpublish
+                                                </button>
+                                            )}
 
-                                        <button
-                                            onClick={() => handleDelete(blog._id)}
-                                            className="ml-3 px-4 py-1 bg-red-600 text-white rounded-md hover:bg-red-700 transition duration-200 shadow-sm">
-                                            Delete
-                                        </button>
-                                    </td>
+                                            <button
+                                                onClick={() => handleDelete(blog._id)}
+                                                className="ml-3 px-4 py-1 bg-red-600 text-white rounded-md hover:bg-red-700 transition duration-200 shadow-sm"
+                                            >
+                                                Delete
+                                            </button>
+                                        </td>
+                                    }
                                 </tr>
                             ))}
                         </tbody>
                     </table>
+
+                    {filteredBlogs.length === 0 && (
+                        <p className='text-center py-6 text-gray-500'>No blogs found for this filter.</p>
+                    )}
                 </div>
             </div>
-
         </section>
     );
 };

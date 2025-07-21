@@ -20,6 +20,7 @@ import AllUser from "../Dashboard/Admin/AllUser";
 import AllBloodDonationRequest from "../Dashboard/Admin/AllBloodDonationRequest";
 import CreateAddBlog from "../Dashboard/Admin/CreateAddBlog";
 import AllBlogs from "../Dashboard/Admin/AllBlogs";
+import Slider from "../Components/Banner/Slider";
 
 
 const router = createBrowserRouter([
@@ -31,6 +32,7 @@ const router = createBrowserRouter([
         index: true,
         Component: Home,
       },
+       
 
     ]
   },

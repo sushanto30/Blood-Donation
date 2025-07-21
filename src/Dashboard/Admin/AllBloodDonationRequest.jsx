@@ -6,12 +6,16 @@ import { FaCheckCircle, FaEdit, FaEye, FaTrash } from 'react-icons/fa';
 import { AuthContext } from '../../Context/AuthContex';
 import { toast } from 'react-toastify';
 import useDeleteItem from '../../Hook/useDeleteItem';
+import useUserRole from '../../Components/UserRole/useUserRole';
 
 const AllBloodDonationRequest = () => {
 
     const AxiosSecure = useAxiosSecure()
     const { user } = useContext(AuthContext);
-    
+    const { role, isRoleLoading } = useUserRole()
+
+    console.log(role)
+
 
     const { data: AllRequest = [], refetch } = useQuery({
         queryKey: ['All-blood-request'],
@@ -23,7 +27,7 @@ const AllBloodDonationRequest = () => {
 
     console.log(AllRequest)
 
-const deleteItem = useDeleteItem(refetch)
+    const deleteItem = useDeleteItem(refetch)
 
 
 
@@ -56,11 +60,11 @@ const deleteItem = useDeleteItem(refetch)
         },
     });
 
-    
+
 
     const handleDelete = (id) => {
         console.log(id)
-       deleteItem.mutate(id);
+        deleteItem.mutate(id);
     };
 
 
@@ -117,22 +121,26 @@ const deleteItem = useDeleteItem(refetch)
                                             </>
                                         )}
 
-                                        {/* Edit */}
-                                        <button className="btn btn-xs bg-blue-500 hover:bg-blue-600 text-white">
-                                            <FaEdit />
-                                        </button>
+                                        {
+                                            !isRoleLoading && role === 'volunteer'? '' :<>
+                                                {/* Edit */}
+                                                <button className="btn btn-xs bg-blue-500 hover:bg-blue-600 text-white">
+                                                    <FaEdit />
+                                                </button>
 
-                                        {/* Delete */}
-                                        <button
-                                            onClick={() =>  handleDelete(req._id)}
-                                            className="btn btn-xs bg-gray-600 hover:bg-gray-700 text-white">
-                                            <FaTrash />
-                                        </button>
+                                                {/* Delete */}
+                                                <button
+                                                    onClick={() => handleDelete(req._id)}
+                                                    className="btn btn-xs bg-gray-600 hover:bg-gray-700 text-white">
+                                                    <FaTrash />
+                                                </button>
 
-                                        {/* View */}
-                                        <button className="btn btn-xs bg-yellow-500 hover:bg-yellow-600 text-white">
-                                            <FaEye />
-                                        </button>
+                                                {/* View */}
+                                                <button className="btn btn-xs bg-yellow-500 hover:bg-yellow-600 text-white">
+                                                    <FaEye />
+                                                </button>
+                                            </>
+                                        }
                                         {req.donation_status === 'pending' && (
                                             <button
                                                 onClick={() => mutation.mutate(req._id)}
