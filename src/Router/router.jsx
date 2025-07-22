@@ -21,6 +21,7 @@ import AllBloodDonationRequest from "../Dashboard/Admin/AllBloodDonationRequest"
 import CreateAddBlog from "../Dashboard/Admin/CreateAddBlog";
 import AllBlogs from "../Dashboard/Admin/AllBlogs";
 import Slider from "../Components/Banner/Slider";
+import SearchBlood from "../Components/SearchBlood/SearchBlood";
 
 
 const router = createBrowserRouter([
@@ -32,7 +33,11 @@ const router = createBrowserRouter([
         index: true,
         Component: Home,
       },
-       
+       {
+        path: '/search',
+        Component: SearchBlood
+
+       }
 
     ]
   },
