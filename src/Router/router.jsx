@@ -22,6 +22,7 @@ import CreateAddBlog from "../Dashboard/Admin/CreateAddBlog";
 import AllBlogs from "../Dashboard/Admin/AllBlogs";
 import Slider from "../Components/Banner/Slider";
 import SearchBlood from "../Components/SearchBlood/SearchBlood";
+import PublishedBlog from "../Components/PublishedBlog/PublishedBlog";
 
 
 const router = createBrowserRouter([
@@ -37,6 +38,10 @@ const router = createBrowserRouter([
         path: '/search',
         Component: SearchBlood
 
+       },
+       {
+        path: '/publishedBlog',
+        Component: PublishedBlog
        }
 
     ]

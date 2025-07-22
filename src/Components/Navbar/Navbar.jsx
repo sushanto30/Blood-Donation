@@ -59,8 +59,8 @@ const Navbar = () => {
                     </li>
                     <li>
                         <Link
-                            to="/blogs"
-                            className={isActive("/blogs") ? "text-rose-500 font-semibold" : "text-gray-700"}
+                            to="/publishedBlog"
+                            className={isActive("/publishedBlog") ? "text-rose-500 font-semibold" : "text-gray-700"}
                         >
                             <FaBlog className="mr-1" /> Blogs
                         </Link>
