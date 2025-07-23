@@ -1,7 +1,7 @@
 import { useMutation, useQuery } from '@tanstack/react-query';
 import React, { useContext } from 'react';
 import useAxiosSecure from '../../Hook/useAxiosSecure';
-import { FaCheckCircle, FaEdit, FaEye, FaTrash } from 'react-icons/fa';
+import { FaCheckCircle, FaEdit, FaEye, FaTimesCircle, FaTrash } from 'react-icons/fa';
 // import PendingFun from '../../Components/PendingFun';
 import { AuthContext } from '../../Context/AuthContex';
 import { toast } from 'react-toastify';
@@ -100,7 +100,7 @@ const AllBloodDonationRequest = () => {
                                     <td className="capitalize text-sm">{req.status}</td>
                                     <td>
                                         {
-                                            req.status === "inprogress" && req.donorName ?
+                                            req.donation_status === "inprogress" && req.donorName ?
                                                 <div>
                                                     <p className="font-medium">{req.donorName}</p>
                                                     <p className="text-xs text-gray-500">{req.donorEmail}</p>
@@ -110,7 +110,7 @@ const AllBloodDonationRequest = () => {
                                     </td>
                                     <td className="space-x-1 flex items-center justify-center">
                                         {/* Done & Cancel buttons */}
-                                        {req.status === 'inprogress' && (
+                                        {req.donation_status === 'inprogress' && (
                                             <>
                                                 <button className="btn btn-xs bg-green-500 hover:bg-green-600 text-white">
                                                     <FaCheckCircle />
@@ -124,9 +124,9 @@ const AllBloodDonationRequest = () => {
                                         {
                                             !isRoleLoading && role === 'volunteer'? '' :<>
                                                 {/* Edit */}
-                                                <button className="btn btn-xs bg-blue-500 hover:bg-blue-600 text-white">
+                                                {/* <button className="btn btn-xs bg-blue-500 hover:bg-blue-600 text-white">
                                                     <FaEdit />
-                                                </button>
+                                                </button> */}
 
                                                 {/* Delete */}
                                                 <button
@@ -136,9 +136,9 @@ const AllBloodDonationRequest = () => {
                                                 </button>
 
                                                 {/* View */}
-                                                <button className="btn btn-xs bg-yellow-500 hover:bg-yellow-600 text-white">
+                                                {/* <button className="btn btn-xs bg-yellow-500 hover:bg-yellow-600 text-white">
                                                     <FaEye />
-                                                </button>
+                                                </button> */}
                                             </>
                                         }
                                         {req.donation_status === 'pending' && (
