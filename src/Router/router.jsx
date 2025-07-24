@@ -25,6 +25,7 @@ import SearchBlood from "../Components/SearchBlood/SearchBlood";
 import PublishedBlog from "../Components/PublishedBlog/PublishedBlog";
 import DonationRequests from "../Components/Donation/DonationRequests";
 import DonationRequestsDetails from "../Components/Donation/DonationRequestsDetails";
+import GiveFund from "../Dashboard/Funding/GiveFund";
 
 
 const router = createBrowserRouter([
@@ -82,6 +83,10 @@ const router = createBrowserRouter([
       {
         path: 'my-profile',
         element: <Profile></Profile>
+      },
+      {
+        path:'give-fund',
+        Component:GiveFund,
       },
       {
         path: 'my-donation-requests',

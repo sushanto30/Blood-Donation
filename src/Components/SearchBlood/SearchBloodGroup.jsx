@@ -1,4 +1,5 @@
 import React from 'react';
+import { FaCheckCircle, FaTimesCircle } from 'react-icons/fa';
 
 const SearchBloodGroup = ({donations}) => {
     return (
