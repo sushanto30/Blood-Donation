@@ -30,6 +30,8 @@ import FundingHistory from "../Dashboard/Funding/FundingHistory";
 import BlogDetails from "../Dashboard/Admin/BlogDetails";
 import BlockUser from "../utilits/BlockUser/BlockUser";
 import UserProfile from "../Dashboard/UserProfile";
+import EditDonationReq from "../Components/EditDonationReq/EditDonationReq";
+import ViewDonation from "../Components/ViewDonationpage/ViewDonation";
 
 
 const router = createBrowserRouter([
@@ -104,6 +106,13 @@ const router = createBrowserRouter([
       {
         path: 'my-donation-requests',
         element: <MyDonationRequests></MyDonationRequests>
+      },
+      {
+        path:'editDonation/:id',
+        element:<EditDonationReq></EditDonationReq>
+      },{
+        path:'/dashboard/viewDonation/:id',
+        element:<ViewDonation></ViewDonation>
       },
       {
         path: 'create-donation-request',

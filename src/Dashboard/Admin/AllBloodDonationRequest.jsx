@@ -66,6 +66,18 @@ const AllBloodDonationRequest = () => {
         console.log(id)
         deleteItem.mutate(id);
     };
+    const handleDoneAndCancel = async( id , action)=>{
+        console.log(id , action)
+        const updateInfo ={
+            donation_status : action
+        }
+
+        const res = await AxiosSecure.patch(`/updateRequest/${id}`, updateInfo)
+        console.log(res.data)
+        if(res.data.matchedCount >0){
+            refetch()
+        }
+    }
 
 
 
@@ -97,7 +109,7 @@ const AllBloodDonationRequest = () => {
                                     <td>{req.donationDate}</td>
                                     <td>{req.donationTime}</td>
                                     <td className="font-semibold">{req.bloodGroup}</td>
-                                    <td className="capitalize text-sm">{req.status}</td>
+                                    <td className="capitalize text-sm">{req.donation_status}</td>
                                     <td>
                                         {
                                             req.donation_status === "inprogress" && req.donorName ?
@@ -112,10 +124,10 @@ const AllBloodDonationRequest = () => {
                                         {/* Done & Cancel buttons */}
                                         {req.donation_status === 'inprogress' && (
                                             <>
-                                                <button className="btn btn-xs bg-green-500 hover:bg-green-600 text-white">
+                                                <button onClick={()=>handleDoneAndCancel(req._id , 'done')} className="btn btn-xs bg-green-500 hover:bg-green-600 text-white">
                                                     <FaCheckCircle />
                                                 </button>
-                                                <button className="btn btn-xs bg-red-500 hover:bg-red-600 text-white">
+                                                <button onClick={()=>handleDoneAndCancel(req._id , 'cancel')} className="btn btn-xs bg-red-500 hover:bg-red-600 text-white">
                                                     <FaTimesCircle />
                                                 </button>
                                             </>

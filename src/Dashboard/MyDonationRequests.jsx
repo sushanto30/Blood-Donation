@@ -4,6 +4,7 @@ import { AuthContext } from '../Context/AuthContex';
 import useAxiosSecure from '../Hook/useAxiosSecure';
 import { FaHandHoldingDroplet } from "react-icons/fa6";
 import SharedTable from '../Components/SharedTable/SharedTable';
+import useDeleteItem from '../Hook/useDeleteItem';
 
 
 
@@ -12,7 +13,7 @@ const MyDonationRequests = () => {
     const { user } = useContext(AuthContext)
     const AxiosSecure = useAxiosSecure()
 
-    const { data: donations, pending } = useQuery({
+    const { data: donations, pending ,refetch } = useQuery({
         queryKey: ['requestDonation', user?.email],
         enabled: !!user?.email,
         queryFn: async () => {
@@ -20,7 +21,29 @@ const MyDonationRequests = () => {
             return res.data
         }
 
+
+
     })
+
+     const deleteItem = useDeleteItem(refetch)
+
+    const handleDelete = (id) => {
+        console.log(id)
+        deleteItem.mutate(id);
+    };
+
+    const handleDoneAndCancel = async( id , action)=>{
+        console.log(id , action)
+        const updateInfo ={
+            donation_status : action
+        }
+
+        const res = await AxiosSecure.patch(`/updateRequest/${id}`, updateInfo)
+        console.log(res.data)
+        if(res.data.matchedCount >0){
+            refetch()
+        }
+    }
 
     if (pending) {
         return 'load..........'
@@ -47,7 +70,7 @@ const MyDonationRequests = () => {
             </div>
 
             {/* Table */}
-           <SharedTable donations={donations}></SharedTable>
+           <SharedTable donations={donations} handleDoneAndCancel={handleDoneAndCancel} handleDelete={handleDelete}></SharedTable>
         </div>
 
     );

@@ -1,8 +1,9 @@
 import React from 'react';
 import { FaEdit, FaTrash, FaEye, FaCheckCircle, FaTimesCircle, } from "react-icons/fa";
+import { Link } from 'react-router';
 
 
-const SharedTable = ({ donations }) => {
+const SharedTable = ({ donations, handleDoneAndCancel ,handleDelete }) => {
     return (
         <div className="overflow-x-auto mt-10 max-w-7xl mx-auto">
             <table className="table w-full text-sm border border-gray-200 shadow-sm">
@@ -31,43 +32,60 @@ const SharedTable = ({ donations }) => {
                                     <td>{req.donationTime}</td>
                                     <td className="font-semibold">{req.bloodGroup}</td>
                                     <td className="capitalize text-sm">{req.donation_status}</td>
+
                                     <td>
                                         {
-                                            req.donation_status === "inprogress" && req.donorName ?
-                                                <div>
-                                                    <p className="font-medium">{req.donorName}</p>
-                                                    <p className="text-xs text-gray-500">{req.donorEmail}</p>
-                                                </div>
-                                                : <span className="text-gray-400 text-sm">N/A</span>
+                                            req.donation_status === 'done' || req.donation_status === 'cancel' ? '' :
+                                                <td>
+
+                                                    {
+                                                        req.donation_status === "inprogress" && req.donorName ?
+                                                            <div>
+                                                                <p className="font-medium">{req.donorName}</p>
+                                                                <p className="text-xs text-gray-500">{req.donorEmail}</p>
+                                                            </div>
+                                                            : <span className="text-gray-400 text-sm">N/A</span>
+                                                    }
+
+                                                </td>
                                         }
                                     </td>
                                     <td className="space-x-1 flex items-center justify-center">
                                         {/* Done & Cancel buttons */}
                                         {req.donation_status === 'inprogress' && (
                                             <>
-                                                <button className="btn btn-xs bg-green-500 hover:bg-green-600 text-white">
+                                                <button onClick={() => handleDoneAndCancel(req._id, 'done')} className="btn btn-xs bg-green-500 hover:bg-green-600 text-white">
                                                     <FaCheckCircle />
                                                 </button>
-                                                <button className="btn btn-xs bg-red-500 hover:bg-red-600 text-white">
+                                                <button onClick={() => handleDoneAndCancel(req._id, 'cancel')} className="btn btn-xs bg-red-500 hover:bg-red-600 text-white">
                                                     <FaTimesCircle />
                                                 </button>
                                             </>
                                         )}
 
                                         {/* Edit */}
-                                        <button className="btn btn-xs bg-blue-500 hover:bg-blue-600 text-white">
-                                            <FaEdit />
-                                        </button>
+                                        <Link to={`/dashboard/editDonation/${req._id}`}>
+                                            <button
+
+                                                className="btn btn-xs bg-blue-500 hover:bg-blue-600 text-white">
+                                                <FaEdit />
+                                            </button>
+                                        </Link>
+
 
                                         {/* Delete */}
-                                        <button className="btn btn-xs bg-gray-600 hover:bg-gray-700 text-white" disabled={req.donation_status !== 'pending'}>
+                                        <button onClick={()=>handleDelete(req._id)}  className="btn btn-xs bg-gray-600 hover:bg-gray-700 text-white" disabled={req.donation_status !== 'pending'}>
                                             <FaTrash />
                                         </button>
 
+                                        <Link to={`/dashboard/viewDonation/${req._id}`}>
+                                            <button className="btn btn-xs bg-yellow-500 hover:bg-yellow-600 text-white">
+                                                <FaEye />
+                                            </button>
+                                        </Link>
+
                                         {/* View */}
-                                        <button className="btn btn-xs bg-yellow-500 hover:bg-yellow-600 text-white">
-                                            <FaEye />
-                                        </button>
+
                                     </td>
                                 </tr>
                             ))
