@@ -1,7 +1,7 @@
 import React from 'react';
 import LogoLink from '../Components/LogoLink/LogoLink';
 import { Link, Outlet, useLocation } from 'react-router';
-import { FaHandHoldingHeart, FaHome, FaPlusCircle, FaTint, FaUser, FaUsers, FaUserShield } from 'react-icons/fa';
+import { FaHandHoldingHeart, FaHistory, FaHome, FaPlusCircle, FaTint, FaUser, FaUsers, FaUserShield } from 'react-icons/fa';
 
 const DashboardLayout = () => {
 
@@ -148,6 +148,18 @@ const DashboardLayout = () => {
                                 }
                             >
                                 <FaHandHoldingHeart className="mr-1" /> Give Fund
+                            </Link>
+                        </li>
+                        <li>
+                            <Link
+                                to="/dashboard/funding-history"
+                                className={
+                                    isActive("/dashboard/funding-history")
+                                        ? "text-rose-500 font-semibold flex items-center"
+                                        : "text-gray-700 flex items-center"
+                                }
+                            >
+                                <FaHistory className="mr-1" /> Funding History
                             </Link>
                         </li>
 

@@ -56,7 +56,7 @@ const AllUser = () => {
                                     className="w-10 h-10 rounded-full"
                                 />
                             </td>
-                            <td>{user.displayName || 'No Name'}</td>
+                            <td>{user.name || 'No Name'}</td>
                             <td>{user.email}</td>
                             <td className="capitalize">{user.role}</td>
                             <td className="capitalize">{user.status}</td>

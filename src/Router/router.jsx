@@ -26,6 +26,10 @@ import PublishedBlog from "../Components/PublishedBlog/PublishedBlog";
 import DonationRequests from "../Components/Donation/DonationRequests";
 import DonationRequestsDetails from "../Components/Donation/DonationRequestsDetails";
 import GiveFund from "../Dashboard/Funding/GiveFund";
+import FundingHistory from "../Dashboard/Funding/FundingHistory";
+import BlogDetails from "../Dashboard/Admin/BlogDetails";
+import BlockUser from "../utilits/BlockUser/BlockUser";
+import UserProfile from "../Dashboard/UserProfile";
 
 
 const router = createBrowserRouter([
@@ -37,23 +41,28 @@ const router = createBrowserRouter([
         index: true,
         Component: Home,
       },
-       {
+      {
         path: '/search',
         Component: SearchBlood
 
-       },
-       {
+      },
+      {
         path: '/publishedBlog',
         Component: PublishedBlog
-       },
-       {
-        path:'/donate',
-        Component:DonationRequests
-       },
-       {
+      },
+      {
+        path: '/donate',
+        Component: DonationRequests
+      },
+      {
         path: '/donate/:id',
         element: <DonationRequestsDetails></DonationRequestsDetails>
-       }
+      },
+      {
+        path: '/blogDetails/:id',
+        element: <BlogDetails></BlogDetails>
+      }
+
 
     ]
   },
@@ -76,17 +85,21 @@ const router = createBrowserRouter([
     element: <PrivetRoute><DashboardLayout></DashboardLayout></PrivetRoute>,
     children: [
       {
-        path:'/dashboard',
+        path: '/dashboard',
         Component: DashboardHome
       },
 
       {
         path: 'my-profile',
-        element: <Profile></Profile>
+        element: <UserProfile></UserProfile>
       },
       {
-        path:'give-fund',
-        Component:GiveFund,
+        path: 'give-fund',
+        Component: GiveFund,
+      },
+      {
+        path: 'funding-history',
+        element: <FundingHistory></FundingHistory>
       },
       {
         path: 'my-donation-requests',
@@ -94,29 +107,30 @@ const router = createBrowserRouter([
       },
       {
         path: 'create-donation-request',
-        element:  <CreateDonationRequest /> 
+        element: <BlockUser><CreateDonationRequest /></BlockUser>
       },
       {
-        path:'make-admin',
-        element:<MakeAdmin></MakeAdmin>
+        path: 'make-admin',
+        element: <MakeAdmin></MakeAdmin>
       },
       {
-        path:'all-users',
+        path: 'all-users',
         element: <AllUser></AllUser>
       },
       {
-        path:'all-donation-requests',
-        element:<AllBloodDonationRequest></AllBloodDonationRequest>
+        path: 'all-donation-requests',
+        element: <AllBloodDonationRequest></AllBloodDonationRequest>
       },
       {
-        path:'add-Blog',
+        path: 'add-Blog',
         Component: CreateAddBlog
       },
       {
-        path:'all-blogs',
-        element:<AllBlogs></AllBlogs>
+        path: 'all-blogs',
+        element: <AllBlogs></AllBlogs>
 
-      }
+      },
+
 
     ]
   }

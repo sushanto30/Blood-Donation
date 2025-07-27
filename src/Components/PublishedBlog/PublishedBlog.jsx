@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import React from 'react';
 import useAxiosSecure from '../../Hook/useAxiosSecure';
+import { Link } from 'react-router';
 
 
 const PublishedBlog = () => {
@@ -47,13 +48,7 @@ const PublishedBlog = () => {
                         </a>
                         
                         <br />
-                        <a
-                            href="/"
-                            aria-label=""
-                            className="inline-flex items-center font-semibold transition-colors duration-200 text-deep-purple-accent-400 hover:text-deep-purple-800"
-                        >
-                            Learn more
-                        </a>
+                          <Link to={`/blogDetails/${blog._id}`} className='btn bg-rose-500 text-white'> read more</Link>
                     </div>
                 </div>)
             }

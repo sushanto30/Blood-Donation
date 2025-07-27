@@ -2,7 +2,7 @@ import { useForm } from 'react-hook-form';
 import useDistrictUpazila from '../Hook/useDistrictUpazila';
 import { Link } from 'react-router';
 import { ImageConvert } from '../utilits/ImageConvert';
-import { useContext, useState } from 'react';
+import { useContext,  } from 'react';
 import { AuthContext } from '../Context/AuthContex';
 import { updateProfile } from 'firebase/auth';
 import { toast } from 'react-toastify';
@@ -14,12 +14,14 @@ import LogoLink from '../Components/LogoLink/LogoLink';
 const RegisterForm = () => {
 
     const { handleRegister } = useContext(AuthContext)
-    const [photo, setPhoto] = useState('')
+    // const [photo, setPhoto] = useState('')
     const AxiosSecure = useAxiosSecure()
 
     const { register, handleSubmit, } = useForm();
     const { districts, filteredUpazilas, setSelectedDistrictId } = useDistrictUpazila();
     // const [die , setDie]= useState('')
+
+    // console.log(photo)
 
     const handleDistrict = (e) => {
         const dist = e.target.value;
@@ -37,11 +39,14 @@ const RegisterForm = () => {
 
     const onSubmit = async (data) => {
         console.log(data);
+        const photoURL = data?.photo[0]
+        const image = await ImageConvert(photoURL)
+        // setPhoto(image)
 
         const userInfo = {
             name: data.name,
             email: data.email,
-
+            photoURL: image,
             bloodGroup: data.bloodGroup,
             district: data.district,
             upazila: data.upazila,
@@ -50,15 +55,15 @@ const RegisterForm = () => {
             created_at: new Date().toISOString()
         }
 
+        // console.log(userInfo)
+
         AxiosSecure.post('/addUser', userInfo)
             .then(res => console.log(res))
             .catch(error => console.log(error));
 
 
+        
 
-        const photoURL = data?.photo[0]
-        const image = await ImageConvert(photoURL)
-        setPhoto(image)
 
         try {
             const registerUser = await handleRegister(data.email, data.password)
@@ -67,7 +72,7 @@ const RegisterForm = () => {
 
             await updateProfile(currentUser, {
                 displayName: data.name,
-                photoURL: photo
+                photoURL: image
 
             })
             toast.success('user register successful')
@@ -78,7 +83,7 @@ const RegisterForm = () => {
             error => console.error("Firebase Error:", error);
         }
 
-        console.log(image)
+        // console.log(image)
 
     };
 

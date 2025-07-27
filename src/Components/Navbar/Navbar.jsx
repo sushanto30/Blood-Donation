@@ -12,7 +12,9 @@ const Navbar = () => {
 
     const { user, handleLogout } = useContext(AuthContext)
 
+    console.log(user)
 
+    
 
     return (
         <div className="navbar bg-white shadow-md px-4 py-2">
@@ -87,7 +89,7 @@ const Navbar = () => {
                         <div className="dropdown dropdown-end">
                             <div tabIndex={0} role="button" className="btn btn-ghost btn-circle avatar">
                                 <div className="w-10 rounded-full ring ring-rose-500 ring-offset-base-100 ring-offset-2">
-                                    <img src={user.photoURL || 'https://i.ibb.co/1mY3F6R/avatar.png'} alt="user" />
+                                    <img src={user?.photoURL || 'https://i.ibb.co/1mY3F6R/avatar.png'} alt="user" />
                                 </div>
                             </div>
                             <ul
