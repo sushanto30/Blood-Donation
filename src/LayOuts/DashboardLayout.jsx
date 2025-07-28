@@ -90,6 +90,20 @@ const DashboardLayout = () => {
 
                         <li>
                             <Link
+                                to="/dashboard/admin-home"
+                                className={
+                                    isActive("/dashboard/admin-home")
+                                        ? "text-rose-500 font-semibold flex items-center"
+                                        : "text-gray-700 flex items-center"
+                                }
+                            >
+                                <FaHome className="mr-1" /> Admin Home
+                            </Link>
+                        </li>
+
+
+                        <li>
+                            <Link
                                 to="/dashboard/make-admin"
                                 className={isActive("/dashboard/make-admin") ? "text-rose-500 font-semibold flex items-center" : "text-gray-700 flex items-center"}
                             >

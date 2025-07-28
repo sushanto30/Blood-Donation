@@ -7,6 +7,7 @@ import { AuthContext } from '../../Context/AuthContex';
 import { toast } from 'react-toastify';
 import useDeleteItem from '../../Hook/useDeleteItem';
 import useUserRole from '../../Components/UserRole/useUserRole';
+import Swal from 'sweetalert2';
 
 const AllBloodDonationRequest = () => {
 
@@ -63,18 +64,37 @@ const AllBloodDonationRequest = () => {
 
 
     const handleDelete = (id) => {
-        console.log(id)
-        deleteItem.mutate(id);
+        Swal.fire({
+            title: "Are you sure?",
+            text: "You won't be able to revert this!",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#3085d6",
+            cancelButtonColor: "#d33",
+            confirmButtonText: "Yes, delete it!"
+        }).then((result) => {
+            if (result.isConfirmed) {
+                deleteItem.mutate(id);
+                Swal.fire({
+                    title: "Deleted!",
+                    text: "Your file has been deleted.",
+                    icon: "success"
+                });
+            }
+
+        });
+
+
     };
-    const handleDoneAndCancel = async( id , action)=>{
-        console.log(id , action)
-        const updateInfo ={
-            donation_status : action
+    const handleDoneAndCancel = async (id, action) => {
+        console.log(id, action)
+        const updateInfo = {
+            donation_status: action
         }
 
         const res = await AxiosSecure.patch(`/updateRequest/${id}`, updateInfo)
         console.log(res.data)
-        if(res.data.matchedCount >0){
+        if (res.data.matchedCount > 0) {
             refetch()
         }
     }
@@ -124,17 +144,17 @@ const AllBloodDonationRequest = () => {
                                         {/* Done & Cancel buttons */}
                                         {req.donation_status === 'inprogress' && (
                                             <>
-                                                <button onClick={()=>handleDoneAndCancel(req._id , 'done')} className="btn btn-xs bg-green-500 hover:bg-green-600 text-white">
+                                                <button onClick={() => handleDoneAndCancel(req._id, 'done')} className="btn btn-xs bg-green-500 hover:bg-green-600 text-white">
                                                     <FaCheckCircle />
                                                 </button>
-                                                <button onClick={()=>handleDoneAndCancel(req._id , 'cancel')} className="btn btn-xs bg-red-500 hover:bg-red-600 text-white">
+                                                <button onClick={() => handleDoneAndCancel(req._id, 'cancel')} className="btn btn-xs bg-red-500 hover:bg-red-600 text-white">
                                                     <FaTimesCircle />
                                                 </button>
                                             </>
                                         )}
 
                                         {
-                                            !isRoleLoading && role === 'volunteer'? '' :<>
+                                            !isRoleLoading && role === 'volunteer' ? '' : <>
                                                 {/* Edit */}
                                                 {/* <button className="btn btn-xs bg-blue-500 hover:bg-blue-600 text-white">
                                                     <FaEdit />

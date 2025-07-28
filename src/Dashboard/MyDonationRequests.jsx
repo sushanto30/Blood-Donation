@@ -5,6 +5,7 @@ import useAxiosSecure from '../Hook/useAxiosSecure';
 import { FaHandHoldingDroplet } from "react-icons/fa6";
 import SharedTable from '../Components/SharedTable/SharedTable';
 import useDeleteItem from '../Hook/useDeleteItem';
+import Swal from 'sweetalert2';
 
 
 
@@ -13,7 +14,7 @@ const MyDonationRequests = () => {
     const { user } = useContext(AuthContext)
     const AxiosSecure = useAxiosSecure()
 
-    const { data: donations, pending ,refetch } = useQuery({
+    const { data: donations, pending, refetch } = useQuery({
         queryKey: ['requestDonation', user?.email],
         enabled: !!user?.email,
         queryFn: async () => {
@@ -25,22 +26,42 @@ const MyDonationRequests = () => {
 
     })
 
-     const deleteItem = useDeleteItem(refetch)
+    const deleteItem = useDeleteItem(refetch)
 
     const handleDelete = (id) => {
-        console.log(id)
-        deleteItem.mutate(id);
+
+        Swal.fire({
+            title: "Are you sure?",
+            text: "You won't be able to revert this!",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#3085d6",
+            cancelButtonColor: "#d33",
+            confirmButtonText: "Yes, delete it!"
+        }).then((result) => {
+            if (result.isConfirmed) {
+                deleteItem.mutate(id);
+                Swal.fire({
+                    title: "Deleted!",
+                    text: "Your file has been deleted.",
+                    icon: "success"
+                });
+            }
+
+        });
+
+
     };
 
-    const handleDoneAndCancel = async( id , action)=>{
-        console.log(id , action)
-        const updateInfo ={
-            donation_status : action
+    const handleDoneAndCancel = async (id, action) => {
+        console.log(id, action)
+        const updateInfo = {
+            donation_status: action
         }
 
         const res = await AxiosSecure.patch(`/updateRequest/${id}`, updateInfo)
         console.log(res.data)
-        if(res.data.matchedCount >0){
+        if (res.data.matchedCount > 0) {
             refetch()
         }
     }
@@ -70,7 +91,7 @@ const MyDonationRequests = () => {
             </div>
 
             {/* Table */}
-           <SharedTable donations={donations} handleDoneAndCancel={handleDoneAndCancel} handleDelete={handleDelete}></SharedTable>
+            <SharedTable donations={donations} handleDoneAndCancel={handleDoneAndCancel} handleDelete={handleDelete}></SharedTable>
         </div>
 
     );

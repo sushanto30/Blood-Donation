@@ -5,17 +5,22 @@ import useAxiosSecure from '../../Hook/useAxiosSecure';
 
 const ViewDonation = () => {
     const { id } = useParams()
+
+    // console.log(id)
     const AxiosSecure = useAxiosSecure()
 
-    const { data: RequestDonation, } = useQuery({
-        queryKey: ["donation"],
+    const { data: RequestDonation=[],isLoading } = useQuery({
+        queryKey: ["View" ,id],
         enabled: !!id,
         queryFn: async () => {
             const res = await AxiosSecure.get(`/donation-req/${id}`)
-
+            
             return res.data
         }
     })
+
+    // console.log(RequestDonation)
+
     const {
         requesterName,
         requesterEmail,
@@ -31,6 +36,11 @@ const ViewDonation = () => {
         donation_status,
         post_created_at,
     } = RequestDonation;
+
+    if (isLoading || !RequestDonation) {
+        return <p className="text-center mt-10 text-gray-500">Loading donation details...</p>;
+    }
+
     return (
         <div className="max-w-3xl mx-auto bg-white shadow-lg rounded-xl p-8 mt-10">
             <h2 className="text-3xl font-semibold text-rose-600 mb-6 text-center">

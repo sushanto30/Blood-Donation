@@ -32,6 +32,7 @@ import BlockUser from "../utilits/BlockUser/BlockUser";
 import UserProfile from "../Dashboard/UserProfile";
 import EditDonationReq from "../Components/EditDonationReq/EditDonationReq";
 import ViewDonation from "../Components/ViewDonationpage/ViewDonation";
+import AdminHome from "../Dashboard/Admin/AdminHome/AdminHome";
 
 
 const router = createBrowserRouter([
@@ -121,6 +122,10 @@ const router = createBrowserRouter([
       {
         path: 'make-admin',
         element: <MakeAdmin></MakeAdmin>
+      },
+      {
+        path:'admin-home',
+        element:<AdminHome></AdminHome>
       },
       {
         path: 'all-users',
