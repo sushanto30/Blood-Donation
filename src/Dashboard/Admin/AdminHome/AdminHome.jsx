@@ -3,10 +3,12 @@ import React from 'react';
 import useAxiosSecure from '../../../Hook/useAxiosSecure';
 import { FaUsers, FaDonate, FaClock, FaCheckCircle, FaTimesCircle, FaSpinner, FaHandsHelping } from 'react-icons/fa';
 import WelcomeSection from '../../../Components/WelcomeSection/WelcomeSection';
+import useUserRole from '../../../Components/UserRole/useUserRole';
 
 
 const AdminHome = () => {
     const AxiosSecure = useAxiosSecure()
+    const {role} = useUserRole()
 
     const { data: totalCounts = [] } = useQuery({
         queryKey: ["counts"],
@@ -32,7 +34,7 @@ const AdminHome = () => {
     return (
         
         <div className='p-6'>
-             <WelcomeSection></WelcomeSection>
+             <WelcomeSection role={role} ></WelcomeSection>
             <div className="text-center mb-10 mt-7">
                 <h1 className="text-3xl md:text-4xl font-bold text-rose-600">Dashboard Overview</h1>
                 <p className="text-gray-600 mt-2 max-w-2xl mx-auto">
