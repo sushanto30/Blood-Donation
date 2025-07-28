@@ -3,6 +3,8 @@ import React, { useState, useMemo } from 'react';
 import useAxiosSecure from '../../Hook/useAxiosSecure';
 import Swal from 'sweetalert2';
 import useUserRole from '../../Components/UserRole/useUserRole';
+// import { FaDeleteLeft } from 'react-icons/fa6';
+import { FaTrash } from 'react-icons/fa';
 
 const AllBlogs = () => {
 
@@ -116,7 +118,8 @@ const AllBlogs = () => {
                                         </span>
                                     </td>
                                     {
-                                        !isRoleLoading && role === 'volunteer' ? '' : <td className="py-2 px-4">
+                                        !isRoleLoading && role === 'volunteer' ? '' : 
+                                        <td className="py-2 px-4 flex gap-3 sm:items-center">
                                             {blog.blog_status === "draft" ? (
                                                 <button
                                                     onClick={() => handlePublish(blog._id, 'publish')}
@@ -135,9 +138,9 @@ const AllBlogs = () => {
 
                                             <button
                                                 onClick={() => handleDelete(blog._id)}
-                                                className="ml-3 px-4 py-1 bg-red-600 text-white rounded-md hover:bg-red-700 transition duration-200 shadow-sm"
+                                                 
                                             >
-                                                Delete
+                                                  <FaTrash />
                                             </button>
                                         </td>
                                     }

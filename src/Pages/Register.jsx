@@ -1,13 +1,14 @@
 import { useForm } from 'react-hook-form';
 import useDistrictUpazila from '../Hook/useDistrictUpazila';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { ImageConvert } from '../utilits/ImageConvert';
-import { useContext,  } from 'react';
+import { useContext, } from 'react';
 import { AuthContext } from '../Context/AuthContex';
 import { updateProfile } from 'firebase/auth';
-import { toast } from 'react-toastify';
+ 
 import useAxiosSecure from '../Hook/useAxiosSecure';
 import LogoLink from '../Components/LogoLink/LogoLink';
+import Swal from 'sweetalert2';
 // import { useState } from 'react';
 
 
@@ -19,9 +20,7 @@ const RegisterForm = () => {
 
     const { register, handleSubmit, } = useForm();
     const { districts, filteredUpazilas, setSelectedDistrictId } = useDistrictUpazila();
-    // const [die , setDie]= useState('')
-
-    // console.log(photo)
+    const navigate = useNavigate()
 
     const handleDistrict = (e) => {
         const dist = e.target.value;
@@ -62,7 +61,7 @@ const RegisterForm = () => {
             .catch(error => console.log(error));
 
 
-        
+
 
 
         try {
@@ -75,8 +74,14 @@ const RegisterForm = () => {
                 photoURL: image
 
             })
-            toast.success('user register successful')
-            console.log(currentUser)
+            // toast.success('user register successful')
+            Swal.fire({
+                title: "Drag me!",
+                icon: "success",
+                draggable: true
+            });
+            navigate('/')
+            // console.log(currentUser)
 
 
         } catch {

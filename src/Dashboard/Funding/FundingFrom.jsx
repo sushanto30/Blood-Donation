@@ -90,7 +90,7 @@ const FundingFrom = ({ amount }) => {
 
                 <div className="p-4 border rounded-md shadow-sm">
                     <CardElement
-                        className="p-2"
+                        className=" p-0 lg:p-2"
                         options={{
                             style: {
                                 base: {

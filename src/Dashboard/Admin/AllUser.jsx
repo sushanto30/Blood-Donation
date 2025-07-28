@@ -63,7 +63,7 @@ if(isLoading){
                             <td>{user.email}</td>
                             <td className="capitalize">{user.role}</td>
                             <td className="capitalize">{user.status}</td>
-                            <td className="space-x-1 text-center">
+                            <td className="space-x-1 text-center space-y-1.5">
                                 {user.status === 'active' ? (
                                     <button
                                         onClick={() => updateUser(user._id , 'block')}
@@ -85,16 +85,16 @@ if(isLoading){
                                         onClick={() => updateUser(user._id , 'make-volunteer')}
                                         className="btn btn-sm btn-info"
                                     >
-                                        <FaUserTie /> Make Volunteer
+                                        <FaUserTie /> Volunteer
                                     </button>
                                 )}
 
                                 {user.role !== 'admin' && (
                                     <button
                                         onClick={() => updateUser(user._id , 'make-admin')}
-                                        className="btn btn-sm btn-rose-500 text-white"
+                                        className="btn btn-sm  bg-rose-200 "
                                     >
-                                        <FaUserShield /> Make Admin
+                                        <FaUserShield /> Admin
                                     </button>
                                 )}
                             </td>

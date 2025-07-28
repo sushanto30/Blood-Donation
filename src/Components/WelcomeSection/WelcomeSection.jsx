@@ -9,7 +9,7 @@ const WelcomeSection = ({ role }) => {
 
     return (
         <div className="text-center py-8 px-4 bg-gradient-to-r from-rose-100 to-rose-200 rounded-2xl shadow-lg   mx-auto">
-            <div className="text-4xl text-rose-600 mb-4 flex justify-center items-center gap-3 font-bold">
+            <div className="md:text-2xl lg:text-4xl text-rose-600 mb-4 flex justify-center items-center gap-3 font-bold">
                 <FaHandHoldingHeart className="text-rose-500" />
                 Welcome,{" "}
                 <motion.span

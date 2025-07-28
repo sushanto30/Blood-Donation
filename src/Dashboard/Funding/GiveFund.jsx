@@ -33,7 +33,7 @@ const GiveFund = () => {
                 </div>
 
                 {/* Right side form */}
-                <div className="w-full md:w-1/2 bg-white   rounded-lg p-8">
+                <div className="w-full md:w-1/2 bg-white   rounded-lg p-0 lg:p-8">
                     {!showForm ? (
                         <div>
                             <label className="block text-sm font-medium text-gray-700 mb-1">Enter Amount (in BDT)</label>

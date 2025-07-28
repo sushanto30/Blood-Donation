@@ -49,12 +49,15 @@ const DashboardLayout = () => {
                 </div>
 
                 <div className="drawer-side">
-                    <div className=' p-5   '>
-                        <LogoLink></LogoLink>
-                    </div>
-                    <label htmlFor="my-drawer-2" aria-label="close sidebar" className="drawer-overlay"></label>
+                     
+                    <label htmlFor="my-drawer-2" aria-label="close sidebar" className="drawer-overlay">
+                     
+                    </label>
                     <ul className="menu bg-base-200 text-base-content min-h-full w-80 p-4">
                         {/* Sidebar content here */}
+                        <div className='mb-2'>
+                            <LogoLink></LogoLink>
+                        </div>
                         <li>
                             <Link
                                 to="/dashboard"
@@ -100,7 +103,7 @@ const DashboardLayout = () => {
                         }
 
                         {
-                            !isRoleLoading && role === 'admin' && <>
+                            !isRoleLoading && (role === 'admin' || role === 'volunteer') && <>
 
                                 <li>
                                     <Link
@@ -115,6 +118,32 @@ const DashboardLayout = () => {
                                     </Link>
                                 </li>
 
+                                <li>
+                                    <Link
+                                        to="/dashboard/all-donation-requests"
+                                        className={isActive("/dashboard/all-donation-requests") ? "text-rose-500 font-semibold flex items-center" : "text-gray-700 flex items-center"}
+                                    >
+                                        <FaTint className="mr-1" /> All Donation Requests
+                                    </Link>
+                                </li>
+                                <li>
+                                    <Link
+                                        to="/dashboard/all-blogs"
+                                        className={
+                                            isActive("/dashboard/all-blogs")
+                                                ? "text-rose-500 font-semibold flex items-center"
+                                                : "text-gray-700 flex items-center"
+                                        }
+                                    >
+                                        <FaTint className="mr-1" /> All Blogs
+                                    </Link>
+                                </li>
+
+                            </>
+                        }
+
+                        {
+                            !isRoleLoading && role === 'admin' && <>
 
                                 <li>
                                     <Link
@@ -133,14 +162,7 @@ const DashboardLayout = () => {
                                         <FaUsers className="mr-1" /> All Users
                                     </Link>
                                 </li>
-                                <li>
-                                    <Link
-                                        to="/dashboard/all-donation-requests"
-                                        className={isActive("/dashboard/all-donation-requests") ? "text-rose-500 font-semibold flex items-center" : "text-gray-700 flex items-center"}
-                                    >
-                                        <FaTint className="mr-1" /> All Donation Requests
-                                    </Link>
-                                </li>
+
                                 <li>
                                     <Link
                                         to="/dashboard/add-Blog"
@@ -154,18 +176,7 @@ const DashboardLayout = () => {
                                     </Link>
                                 </li>
 
-                                <li>
-                                    <Link
-                                        to="/dashboard/all-blogs"
-                                        className={
-                                            isActive("/dashboard/all-blogs")
-                                                ? "text-rose-500 font-semibold flex items-center"
-                                                : "text-gray-700 flex items-center"
-                                        }
-                                    >
-                                        <FaTint className="mr-1" /> All Blogs
-                                    </Link>
-                                </li>
+
 
                                 <li>
                                     <Link
@@ -179,10 +190,10 @@ const DashboardLayout = () => {
                                         <FaHistory className="mr-1" /> Funding History
                                     </Link>
                                 </li>
-
-
                             </>
                         }
+
+
 
                         <li>
                             <Link
