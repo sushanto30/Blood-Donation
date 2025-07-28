@@ -7,7 +7,7 @@ import { toast } from 'react-toastify';
 const AllUser = () => {
     const AxiosSecure = useAxiosSecure()
 
-    const { data: ApiUsers = [], refetch } = useQuery({
+    const { data: ApiUsers = [], refetch ,isLoading } = useQuery({
         queryKey: ['users'],
         queryFn: async () => {
             const res = await AxiosSecure.get('/allUser')
@@ -16,20 +16,23 @@ const AllUser = () => {
     })
 
     const updateUser = async (userId, actionType) => {
+        console.log(userId , actionType)
         try {
-            const res = await AxiosSecure.patch(`/users/update-role-status`, {
+            const res = await AxiosSecure.patch('/update-role-status', {
                 userId,
                 action: actionType,
             });
             toast.success(res.data.message);
             refetch();
         } catch (err) {
-            toast.error('Action failed',err);
+            toast.error('Action failed' ,err);
         }
     };
 
 
-
+if(isLoading){
+    return 'load............'
+}
 
     return (
         <div className="overflow-x-auto mt-6">

@@ -33,6 +33,7 @@ import UserProfile from "../Dashboard/UserProfile";
 import EditDonationReq from "../Components/EditDonationReq/EditDonationReq";
 import ViewDonation from "../Components/ViewDonationpage/ViewDonation";
 import AdminHome from "../Dashboard/Admin/AdminHome/AdminHome";
+import PrivateRoute from "./PrivetRoute/PrivetRoute";
 
 
 const router = createBrowserRouter([
@@ -59,11 +60,11 @@ const router = createBrowserRouter([
       },
       {
         path: '/donate/:id',
-        element: <DonationRequestsDetails></DonationRequestsDetails>
+        element: <PrivateRoute><DonationRequestsDetails></DonationRequestsDetails></PrivateRoute>
       },
       {
         path: '/blogDetails/:id',
-        element: <BlogDetails></BlogDetails>
+        element: <PrivateRoute><BlogDetails></BlogDetails></PrivateRoute>
       }
 
 
@@ -88,60 +89,63 @@ const router = createBrowserRouter([
     element: <PrivetRoute><DashboardLayout></DashboardLayout></PrivetRoute>,
     children: [
       {
-        path: '/dashboard',
-        Component: DashboardHome
+        path: 'home',
+        
+        element: <PrivateRoute><DashboardHome></DashboardHome></PrivateRoute>
       },
 
       {
-        path: 'my-profile',
-        element: <UserProfile></UserProfile>
+        path: '/dashboard',
+        element:  <PrivateRoute><UserProfile></UserProfile></PrivateRoute> 
       },
       {
         path: 'give-fund',
-        Component: GiveFund,
+        // Component: GiveFund,
+        element: <PrivateRoute><GiveFund></GiveFund></PrivateRoute>
       },
       {
         path: 'funding-history',
-        element: <FundingHistory></FundingHistory>
+        element: <PrivateRoute><FundingHistory></FundingHistory></PrivateRoute> 
       },
       {
         path: 'my-donation-requests',
-        element: <MyDonationRequests></MyDonationRequests>
+        element:<PrivateRoute><MyDonationRequests></MyDonationRequests></PrivateRoute> 
       },
       {
         path:'editDonation/:id',
-        element:<EditDonationReq></EditDonationReq>
+        element: <PrivateRoute><EditDonationReq></EditDonationReq></PrivateRoute> 
       },{
         path:'/dashboard/viewDonation/:id',
-        element:<ViewDonation></ViewDonation>
+        element: <PrivateRoute><ViewDonation></ViewDonation></PrivateRoute> 
       },
       {
         path: 'create-donation-request',
-        element: <BlockUser><CreateDonationRequest /></BlockUser>
+        element: <PrivateRoute><BlockUser><CreateDonationRequest></CreateDonationRequest></BlockUser></PrivateRoute>
       },
       {
         path: 'make-admin',
-        element: <MakeAdmin></MakeAdmin>
+        element: <PrivateRoute><MakeAdmin></MakeAdmin></PrivateRoute>
       },
       {
         path:'admin-home',
-        element:<AdminHome></AdminHome>
+        element: <PrivateRoute><AdminHome></AdminHome></PrivateRoute> 
       },
       {
         path: 'all-users',
-        element: <AllUser></AllUser>
+        element: <PrivateRoute><AllUser></AllUser></PrivateRoute>  
       },
       {
         path: 'all-donation-requests',
-        element: <AllBloodDonationRequest></AllBloodDonationRequest>
+        element:  <PrivateRoute><AllBloodDonationRequest></AllBloodDonationRequest></PrivateRoute>   
       },
       {
         path: 'add-Blog',
-        Component: CreateAddBlog
+        
+        element:<PrivateRoute><CreateAddBlog></CreateAddBlog></PrivateRoute> 
       },
       {
         path: 'all-blogs',
-        element: <AllBlogs></AllBlogs>
+        element:<PrivateRoute><AllBlogs></AllBlogs></PrivateRoute> 
 
       },
 

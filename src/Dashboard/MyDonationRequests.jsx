@@ -13,6 +13,7 @@ const MyDonationRequests = () => {
 
     const { user } = useContext(AuthContext)
     const AxiosSecure = useAxiosSecure()
+    
 
     const { data: donations, pending, refetch } = useQuery({
         queryKey: ['requestDonation', user?.email],
@@ -29,7 +30,7 @@ const MyDonationRequests = () => {
     const deleteItem = useDeleteItem(refetch)
 
     const handleDelete = (id) => {
-
+        console.log(id)
         Swal.fire({
             title: "Are you sure?",
             text: "You won't be able to revert this!",

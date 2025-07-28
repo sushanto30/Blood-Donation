@@ -74,7 +74,7 @@ const SharedTable = ({ donations, handleDoneAndCancel ,handleDelete }) => {
 
 
                                         {/* Delete */}
-                                        <button onClick={()=>handleDelete(req._id)}  className="btn btn-xs bg-gray-600 hover:bg-gray-700 text-white" disabled={req.donation_status !== 'pending'}>
+                                        <button onClick={() => handleDelete(req._id)}  className="btn btn-xs bg-gray-600 hover:bg-gray-700 text-white" disabled={req.donation_status !== 'pending'}>
                                             <FaTrash />
                                         </button>
 
