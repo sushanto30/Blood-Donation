@@ -1,16 +1,19 @@
 import { useQuery } from '@tanstack/react-query';
-import React from 'react';
+import React, { useContext } from 'react';
 import useAxiosSecure from '../../Hook/useAxiosSecure';
 import { FaBan, FaUnlock, FaUserShield, FaUserTie } from 'react-icons/fa';
 import { toast } from 'react-toastify';
+import { AuthContext } from '../../Context/AuthContex';
 
 const AllUser = () => {
     const AxiosSecure = useAxiosSecure()
+    const {user}= useContext(AuthContext)
 
     const { data: ApiUsers = [], refetch ,isLoading } = useQuery({
-        queryKey: ['users'],
+        queryKey: ['users' , user?.email],
+        enabled: !! user?.email,
         queryFn: async () => {
-            const res = await AxiosSecure.get('/allUser')
+            const res = await AxiosSecure.get(`/allUser?email=${user?.email}`)
             return res.data
         }
     })

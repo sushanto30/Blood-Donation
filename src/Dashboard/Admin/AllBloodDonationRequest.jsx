@@ -15,7 +15,7 @@ const AllBloodDonationRequest = () => {
     const { user } = useContext(AuthContext);
     const { role, isRoleLoading } = useUserRole()
 
-    console.log(role)
+   
 
 
     const { data: AllRequest = [], refetch } = useQuery({
@@ -26,7 +26,7 @@ const AllBloodDonationRequest = () => {
         }
     })
 
-    console.log(AllRequest)
+ 
 
     const deleteItem = useDeleteItem(refetch)
 

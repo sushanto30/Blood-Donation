@@ -1,22 +1,25 @@
 import { useMutation, useQuery } from '@tanstack/react-query';
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useContext } from 'react';
 import useAxiosSecure from '../../Hook/useAxiosSecure';
 import Swal from 'sweetalert2';
 import useUserRole from '../../Components/UserRole/useUserRole';
 // import { FaDeleteLeft } from 'react-icons/fa6';
 import { FaTrash } from 'react-icons/fa';
+import { AuthContext } from '../../Context/AuthContex';
 
 const AllBlogs = () => {
 
     const AxiosSecure = useAxiosSecure();
     const [filter, setFilter] = useState("all");
     const { role, isRoleLoading } = useUserRole()
-    console.log(role)
+    // console.log(role)
+    const {user}=useContext(AuthContext)
 
     const { data: AllBlogs = [], isLoading, refetch } = useQuery({
-        queryKey: ['blog'],
+        queryKey: ['blog' , user?.email],
+        enabled: !!user?.email,
         queryFn: async () => {
-            const res = await AxiosSecure.get('/all-blogs');
+            const res = await AxiosSecure.get(`/all-blogs?email=${user?.email}`);
             return res.data;
         }
     });

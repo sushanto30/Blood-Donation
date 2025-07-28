@@ -6,9 +6,10 @@ import { useContext, } from 'react';
 import { AuthContext } from '../Context/AuthContex';
 import { updateProfile } from 'firebase/auth';
  
-import useAxiosSecure from '../Hook/useAxiosSecure';
+// import useAxiosSecure from '../Hook/useAxiosSecure';
 import LogoLink from '../Components/LogoLink/LogoLink';
 import Swal from 'sweetalert2';
+import useAuthAxios from '../Hook/useAuthAxios';
 // import { useState } from 'react';
 
 
@@ -16,7 +17,8 @@ const RegisterForm = () => {
 
     const { handleRegister } = useContext(AuthContext)
     // const [photo, setPhoto] = useState('')
-    const AxiosSecure = useAxiosSecure()
+    // const AxiosSecure = useAxiosSecure()
+    const AuthAxios = useAuthAxios()
 
     const { register, handleSubmit, } = useForm();
     const { districts, filteredUpazilas, setSelectedDistrictId } = useDistrictUpazila();
@@ -56,7 +58,7 @@ const RegisterForm = () => {
 
         // console.log(userInfo)
 
-        AxiosSecure.post('/addUser', userInfo)
+         AuthAxios.post('/addUser', userInfo)
             .then(res => console.log(res))
             .catch(error => console.log(error));
 

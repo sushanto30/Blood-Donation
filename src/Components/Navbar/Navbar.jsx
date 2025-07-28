@@ -12,7 +12,7 @@ const Navbar = () => {
 
     const { user, handleLogout } = useContext(AuthContext)
 
-    console.log(user)
+    // console.log(user)
 
     
 

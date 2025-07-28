@@ -29,7 +29,7 @@ const UserProfile = () => {
     enabled: !!user?.email,
     queryFn: async () => {
       const res = await AxiosSecure.get(`/users?email=${user.email}`);
-      reset(res.data); // প্রিফিল form
+      reset(res.data);  
       return res.data;
     }
   });

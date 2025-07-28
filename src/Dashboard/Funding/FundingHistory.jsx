@@ -6,7 +6,7 @@ const FundingHistory = () => {
 
 const AxiosSecure = useAxiosSecure()
 
-const {data :  AllFunding = []}=useQuery({
+const {data :  AllFunding = [] ,isLoading}=useQuery({
     queryKey:['funding'],
     queryFn:async()=>{
         const res = await AxiosSecure.get('/allFundingData')
@@ -14,7 +14,9 @@ const {data :  AllFunding = []}=useQuery({
     }
 })
 
-console.log(AllFunding)
+ if(isLoading){
+    return <span className="loading loading-spinner text-neutral"></span>
+ }
 
 
     return (
@@ -41,10 +43,6 @@ console.log(AllFunding)
                 </tbody>
             </table>
 
-            {/* <div className="mt-4 flex gap-2">
-                <button className="btn" onClick={() => setPage(p => Math.max(p - 1, 0))}>Prev</button>
-                <button className="btn" onClick={() => setPage(p => p + 1)}>Next</button>
-            </div> */}
         </div>
     );
 };
