@@ -13,7 +13,7 @@ const CreateDonationRequest = () => {
     const { register, handleSubmit, reset } = useForm();
 
     const AxiosSecure = useAxiosSecure()
-    // const [selectedDistrict, setSelectedDistrict] = useState("");
+   
 
     const handleDistrictChange = (e) => {
         const selectedName = e.target.value;
@@ -27,7 +27,7 @@ const CreateDonationRequest = () => {
     };
 
     const onSubmit = async (data) => {
-        console.log(data);
+         
         const donationInfo = {
             ...data,
             donation_status: 'pending',
@@ -45,7 +45,7 @@ const CreateDonationRequest = () => {
             .catch(error =>  toast.error(error))
 
 
-        // post to server
+         
     };
 
     return (

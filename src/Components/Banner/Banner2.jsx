@@ -25,8 +25,8 @@ const Banner2 = () => {
             </div>
             <div className="md:w-1/2 mb-8 md:mb-0">
                 <motion.img
-                    src='/public/blood2.jpg'
-                    alt="Join as Donor"
+                    src='/blood2.jpg'
+                    alt="search donors"
                     className="w-[374px] max-w-md mx-auto  "
                     initial={{ x: 100 }}
                     animate={{ x: [0, 50, -50, 0] }}

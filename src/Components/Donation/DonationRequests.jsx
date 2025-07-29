@@ -1,24 +1,28 @@
 import { useQuery } from '@tanstack/react-query';
 import React from 'react';
-import useAxiosSecure from '../../Hook/useAxiosSecure';
+ 
 import SharedTable from '../SharedTable/SharedTable';
 import { FaCheckCircle, FaTimesCircle } from 'react-icons/fa';
 import { Link } from 'react-router';
+import useAuthAxios from '../../Hook/useAuthAxios';
 
 const DonationRequests = () => {
 
-    const AxiosSecure = useAxiosSecure()
+     
+     const AuthAxios = useAuthAxios()
 
-    const { data: AllRequest = [], } = useQuery({
+    const { data: AllRequest = [], isLoading } = useQuery({
         queryKey: ['blood-request'],
         queryFn: async () => {
-            const res = await AxiosSecure.get('/pendingRequest')
+            const res = await  AuthAxios.get('/pendingRequest')
             return res.data
         }
     })
 
-    console.log(AllRequest)
 
+    if (isLoading) {
+        return <span className="loading loading-spinner text-warning w-9"></span>
+    }
 
 
 
@@ -63,16 +67,7 @@ const DonationRequests = () => {
                                     </td>
                                     <td className="space-x-1 flex items-center justify-center">
 
-                                        {/* {req.donation_status === 'inprogress' && (
-                                                    <>
-                                                        <button className="btn btn-xs bg-green-500 hover:bg-green-600 text-white">
-                                                            <FaCheckCircle />
-                                                        </button>
-                                                        <button className="btn btn-xs bg-red-500 hover:bg-red-600 text-white">
-                                                            <FaTimesCircle />
-                                                        </button>
-                                                    </>
-                                                )} */}
+
 
                                         <Link to={`/donate/${req._id}`}>
                                             {

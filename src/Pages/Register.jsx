@@ -10,6 +10,7 @@ import { updateProfile } from 'firebase/auth';
 import LogoLink from '../Components/LogoLink/LogoLink';
 import Swal from 'sweetalert2';
 import useAuthAxios from '../Hook/useAuthAxios';
+import { toast } from 'react-toastify';
 // import { useState } from 'react';
 
 
@@ -34,12 +35,12 @@ const RegisterForm = () => {
             setSelectedDistrictId(null);
         }
 
-        console.log('Selected District:', matchDis);
+        
     };
 
 
     const onSubmit = async (data) => {
-        console.log(data);
+        
         const photoURL = data?.photo[0]
         const image = await ImageConvert(photoURL)
         // setPhoto(image)
@@ -56,11 +57,11 @@ const RegisterForm = () => {
             created_at: new Date().toISOString()
         }
 
-        // console.log(userInfo)
+         
 
          AuthAxios.post('/addUser', userInfo)
-            .then(res => console.log(res))
-            .catch(error => console.log(error));
+            .then(res => (res))
+            .catch(error => (error));
 
 
 
@@ -83,14 +84,14 @@ const RegisterForm = () => {
                 draggable: true
             });
             navigate('/')
-            // console.log(currentUser)
+             
 
 
         } catch {
-            error => console.error("Firebase Error:", error);
+            error =>  toast.error("Firebase Error:", error);
         }
 
-        // console.log(image)
+       
 
     };
 

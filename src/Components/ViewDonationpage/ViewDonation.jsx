@@ -6,7 +6,7 @@ import useAxiosSecure from '../../Hook/useAxiosSecure';
 const ViewDonation = () => {
     const { id } = useParams()
 
-    // console.log(id)
+    
     const AxiosSecure = useAxiosSecure()
 
     const { data: RequestDonation=[],isLoading } = useQuery({
@@ -19,7 +19,7 @@ const ViewDonation = () => {
         }
     })
 
-    // console.log(RequestDonation)
+    
 
     const {
         requesterName,

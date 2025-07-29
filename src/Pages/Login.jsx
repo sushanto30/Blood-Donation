@@ -17,7 +17,7 @@ const Login = () => {
   } = useForm();
 
   const onSubmit = (data) => {
-    console.log(data);
+ 
 
     handleLogin(data.email, data.password)
       .then(() => {
@@ -25,7 +25,7 @@ const Login = () => {
         toast.success('user  Login successful')
         navigate('/')
       })
-      .catch(error => console.log(error))
+      .catch(error =>  toast.error(error))
 
     // এখানে API call বা Firebase login function দিতে পারো
   };

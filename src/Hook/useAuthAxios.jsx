@@ -2,7 +2,7 @@
 import React from 'react';
 
  const AuthAxios =axios.create({
-    baseURL : 'http://localhost:5000'
+    baseURL : 'https://blood-donation-server-black.vercel.app'
 })
  
  const useAuthAxios = () => {

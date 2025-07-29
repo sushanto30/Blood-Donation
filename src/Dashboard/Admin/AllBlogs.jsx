@@ -12,7 +12,7 @@ const AllBlogs = () => {
     const AxiosSecure = useAxiosSecure();
     const [filter, setFilter] = useState("all");
     const { role, isRoleLoading } = useUserRole()
-    // console.log(role)
+    
     const {user}=useContext(AuthContext)
 
     const { data: AllBlogs = [], isLoading, refetch } = useQuery({

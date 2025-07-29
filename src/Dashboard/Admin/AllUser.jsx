@@ -19,7 +19,7 @@ const AllUser = () => {
     })
 
     const updateUser = async (userId, actionType) => {
-        console.log(userId , actionType)
+         
         try {
             const res = await AxiosSecure.patch('/update-role-status', {
                 userId,

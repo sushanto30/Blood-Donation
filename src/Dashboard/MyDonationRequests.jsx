@@ -30,7 +30,7 @@ const MyDonationRequests = () => {
     const deleteItem = useDeleteItem(refetch)
 
     const handleDelete = (id) => {
-        console.log(id)
+        
         Swal.fire({
             title: "Are you sure?",
             text: "You won't be able to revert this!",
@@ -55,13 +55,13 @@ const MyDonationRequests = () => {
     };
 
     const handleDoneAndCancel = async (id, action) => {
-        console.log(id, action)
+        
         const updateInfo = {
             donation_status: action
         }
 
         const res = await AxiosSecure.patch(`/updateRequest/${id}`, updateInfo)
-        console.log(res.data)
+        
         if (res.data.matchedCount > 0) {
             refetch()
         }
@@ -70,7 +70,7 @@ const MyDonationRequests = () => {
     if (pending) {
         return 'load..........'
     }
-    console.log(donations)
+   
 
 
 

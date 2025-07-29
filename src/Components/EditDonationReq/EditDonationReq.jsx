@@ -13,7 +13,7 @@ const EditDonationReq = () => {
     const navigate = useNavigate()
 
     const { id } = useParams()
-    console.log(id)
+     
 
     const { data: RequestDonation, } = useQuery({
         queryKey: ["donation"],
@@ -24,7 +24,7 @@ const EditDonationReq = () => {
             return res.data
         }
     })
-    console.log(RequestDonation)
+    
 
     const handleDistrictChange = (e) => {
         const selectedName = e.target.value;
@@ -38,13 +38,13 @@ const EditDonationReq = () => {
     };
 
     const onSubmit = async (data) => {
-        console.log(data);
+        
         const updateInfo = {
             ...data
         }
 
         const res = await AxiosSecure.patch(`/updateRequest/${RequestDonation._id}`, updateInfo)
-        console.log(res.data)
+        
 
         if (res.data.matchedCount > 0) {
             Swal.fire({

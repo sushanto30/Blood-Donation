@@ -4,6 +4,7 @@ import useAxiosSecure from '../../Hook/useAxiosSecure';
 import { AuthContext } from '../../Context/AuthContex';
 import Swal from 'sweetalert2';
 import { useNavigate } from 'react-router';
+import { toast } from 'react-toastify';
 
 const FundingFrom = ({ amount }) => {
 
@@ -33,7 +34,7 @@ const FundingFrom = ({ amount }) => {
         }
         else {
             SetMessages(' ')
-            // console.log('pay card ', paymentMethod)
+            
         }
 
         const res = await AxiosSecure.post('/create-payment-intent', { amount })
@@ -53,7 +54,7 @@ const FundingFrom = ({ amount }) => {
         })
 
         if (error) {
-            console.log('error', error.message)
+             toast.error('error', error.message)
         }
         else if (paymentIntent.status === 'succeeded') {
              

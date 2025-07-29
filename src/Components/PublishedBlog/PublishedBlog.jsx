@@ -1,26 +1,30 @@
 import { useQuery } from '@tanstack/react-query';
 import React from 'react';
-import useAxiosSecure from '../../Hook/useAxiosSecure';
+ 
 import { Link } from 'react-router';
+import useAuthAxios from '../../Hook/useAuthAxios';
 
 
 const PublishedBlog = () => {
-    const AxiosSecure = useAxiosSecure()
+     
+    const AuthAxios = useAuthAxios()
 
-    const { data: blogs = [] } = useQuery({
+    const { data: blogs=[] , isLoading } = useQuery({
         queryKey: ['perBlog'],
         queryFn: async () => {
-            const res = await AxiosSecure.get('/publishedBlogs')
+            const res = await  AuthAxios.get('/publishedBlog')
             return res.data
         }
     })
-
-    // console.log(blogs)
+   
+     if(isLoading){
+        return <span className="loading loading-spinner text-warning w-9"></span>
+     }
 
     return (
         <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 mt-10 mb-10 gap-4 lg:p-4 p-2'>
             {
-                blogs.map((blog , ind) => <div key={ind} className="overflow-hidden transition-shadow duration-300 bg-white rounded shadow-sm">
+                blogs?.map((blog , ind) => <div key={ind} className="overflow-hidden transition-shadow duration-300 bg-white rounded shadow-sm">
                     <img
                         src={blog.image}
                         className="object-cover w-full h-64"

@@ -8,7 +8,7 @@ const BlockUser = ({ children }) => {
     const AxiosSecure = useAxiosSecure()
     const { user } = useContext(AuthContext)
 
-    const { data: bloodDonor = [] } = useQuery({
+    const { data: bloodDonor = [], isLoading } = useQuery({
         queryKey: ['blood donor', user?.email],
         enabled: !!user.email,
         queryFn: async () => {
@@ -16,7 +16,9 @@ const BlockUser = ({ children }) => {
             return res.data
         }
     })
-    console.log(bloodDonor)
+    if (isLoading) {
+        return <span className="loading loading-spinner text-warning w-9"></span>
+    }
 
     if (bloodDonor.status === 'blocked') {
         return (

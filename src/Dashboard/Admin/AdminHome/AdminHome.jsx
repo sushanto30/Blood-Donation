@@ -18,7 +18,7 @@ const AdminHome = () => {
         }
     })
 
-    // console.log(totalCounts)
+     
     const { totalUser, totalFunds, totalRequest, totalVolunteer, totalDone, totalCancel, totalInprogress } = totalCounts
 
     const stats = [

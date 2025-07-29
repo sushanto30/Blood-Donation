@@ -57,7 +57,7 @@ const UserProfile = () => {
 
   const onSubmit = async (data) => {
 
-    console.log(data)
+  
     let photoURL = data.photoURL;
 
     if (typeof data.photoURL === 'object') {
@@ -86,7 +86,7 @@ const UserProfile = () => {
         icon: "success",
         draggable: true
       });
-      console.log(user)
+       
       setEditable(false);
       refetch()
 

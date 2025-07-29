@@ -14,13 +14,13 @@ const useDistrictUpazila = () => {
 useEffect(()=>{
 
     
-    fetch('/public/district.json')
+    fetch('/district.json')
     .then(res=> res.json())
     .then(data =>  setDistricts(data))
 
 
 
-    fetch('/public/upazila.json')
+    fetch('/upazila.json')
     .then(res=> res.json())
     .then(data =>  setupazilas(data))
 

@@ -12,7 +12,7 @@ const Navbar = () => {
 
     const { user, handleLogout } = useContext(AuthContext)
 
-    // console.log(user)
+  
 
     
 
@@ -32,7 +32,7 @@ const Navbar = () => {
                     {/* Mobile nav items */}
                     <li><Link to="/">Home</Link></li>
                     <li><Link to="/search">Search</Link></li>
-                    <li><Link to="/blogs">Blogs</Link></li>
+                    <li><Link to="/publishedBlog">Blogs</Link></li>
                     <li><Link to="/donate">Donate</Link></li>
                 </ul>
             </div>

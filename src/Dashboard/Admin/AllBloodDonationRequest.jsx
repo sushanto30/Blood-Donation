@@ -56,8 +56,8 @@ const AllBloodDonationRequest = () => {
         },
 
         onError: (err) => {
-            console.error(err);
-            toast.error("Failed to update donation status.");
+             
+            toast.error("Failed to update donation status." ,err.message);
         },
     });
 
@@ -87,13 +87,13 @@ const AllBloodDonationRequest = () => {
 
     };
     const handleDoneAndCancel = async (id, action) => {
-        console.log(id, action)
+        
         const updateInfo = {
             donation_status: action
         }
 
         const res = await AxiosSecure.patch(`/updateRequest/${id}`, updateInfo)
-        console.log(res.data)
+         
         if (res.data.matchedCount > 0) {
             refetch()
         }

@@ -9,7 +9,7 @@ const BlogDetails = () => {
     const { id } = useParams()
     const AxiosSecure = useAxiosSecure()
 
-    console.log(id)
+ 
     const { data: Blogs } = useQuery({
         queryKey: ['oneBlog'],
         queryFn: async () => {
@@ -18,7 +18,7 @@ const BlogDetails = () => {
         }
     })
 
-    console.log(Blogs)
+   
 
     return (
         <div className="max-w-4xl mx-auto px-4 py-10">

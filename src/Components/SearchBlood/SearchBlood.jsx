@@ -1,17 +1,18 @@
 import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import useDistrictUpazila from '../../Hook/useDistrictUpazila';
-import useAxiosSecure from '../../Hook/useAxiosSecure';
+ 
 import SearchBloodGroup from './searchBloodGroup';
+import useAuthAxios from '../../Hook/useAuthAxios';
 
 const SearchBlood = () => {
 
     const { districts, filteredUpazilas, setSelectedDistrictId } = useDistrictUpazila();
     const { register, handleSubmit, } = useForm()
-    const AxiosSecure = useAxiosSecure()
+  
     const [donations, setDonations] = useState([])
-
-console.log(donations)
+     const AuthAxios = useAuthAxios()
+ 
 
     const handleDistrictChange = (e) => {
         const selectedName = e.target.value;
@@ -26,10 +27,11 @@ console.log(donations)
 
 
     const OnSubmit = async (data) => {
-        console.log(data)
+       
+        
         const encodeBlood = encodeURIComponent(data.bloodGroup)
 
-        await AxiosSecure.get(`/findBloodDonor?bloodGroup=${encodeBlood}&district=${data.recipientDistrict}&upazila=${data.recipientUpazila}`)
+        await  AuthAxios.get(`/findBloodDonor?bloodGroup=${encodeBlood}&district=${data.recipientDistrict}&upazila=${data.recipientUpazila}`)
             .then(res => setDonations(res.data))
             .catch(error => console.log(error))
 
