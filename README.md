@@ -1,12 +1,58 @@
-# React + Vite
+ # Blood Donation Management System
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+ 
 
-Currently, two official plugins are available:
+## Project Overview
+Blood Donation Management System is a full-stack web application designed to connect blood donors with recipients in need.  
+Donors can register, browse donation requests, and donate blood as needed.  
+Admins manage users and donation requests efficiently through the platform.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## Expanding the ESLint configuration
+## Technologies Used
+- Frontend: React.js, Tailwind CSS  
+- Backend: Node.js, Express.js  
+- Database: MongoDB  
+- Authentication: Firebase Authentication  
+- HTTP Client: Axios  
+- Token Management: JWT  
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+---
+
+## Features
+- User registration and login secured with Firebase Authentication  
+- Browse and search blood donation requests  
+- Role-based dashboards for donors, recipients, and admins  
+- Create, edit, and delete donation requests  
+- Real-time updates on donation statuses  
+- Responsive design for both mobile and desktop  
+
+---
+
+## Dependencies
+- react  
+- react-router-dom  
+- axios  
+- firebase  
+- express  
+- mongoose  
+- tailwindcss  
+- jsonwebtoken  
+
+---
+
+ 
+
+## Live Project Link
+[https://your-live-link.com]( https://blood-bonation-69984.web.app/)
+
+Admin email: sushantopal31@gmail.com
+Admin password: 1234567
+
+---
+
+ 
+
+## Contributions & Feedback
+Feel free to open issues or submit pull requests for bug fixes or improvements.  
+Thank you for contributing to blood donation awareness! ❤️
